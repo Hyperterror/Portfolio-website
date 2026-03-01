@@ -40,10 +40,10 @@ function Sparkle({
 function PixelHeart({ x, y }: { x: string; y: string }) {
   return (
     <svg
-      className="absolute opacity-[0.12]"
+      className="absolute opacity-[0.25]"
       style={{ left: x, top: y }}
-      width="16"
-      height="14"
+      width="20"
+      height="18"
       viewBox="0 0 16 14"
     >
       <path
@@ -58,10 +58,10 @@ function PixelHeart({ x, y }: { x: string; y: string }) {
 function PixelCoin({ x, y }: { x: string; y: string }) {
   return (
     <svg
-      className="absolute opacity-[0.12]"
+      className="absolute opacity-[0.25]"
       style={{ left: x, top: y }}
-      width="14"
-      height="14"
+      width="18"
+      height="18"
       viewBox="0 0 14 14"
     >
       <circle cx="7" cy="7" r="6" fill="#d4a030" stroke="#a07020" strokeWidth="1" />
@@ -83,10 +83,10 @@ function PixelCoin({ x, y }: { x: string; y: string }) {
 function PixelCharacter({ x, y }: { x: string; y: string }) {
   return (
     <svg
-      className="absolute opacity-[0.10]"
+      className="absolute opacity-[0.22]"
       style={{ left: x, top: y }}
-      width="12"
-      height="18"
+      width="16"
+      height="24"
       viewBox="0 0 12 18"
     >
       <rect x="3" y="0" width="6" height="4" rx="1" fill="#e07060" />
@@ -110,20 +110,21 @@ function StickyNote({ x, y }: { x: string; y: string }) {
       transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
     >
       <div
-        className="rounded-sm px-3 py-2"
+        className="rounded-sm px-4 py-3"
         style={{
-          width: 110,
+          width: 140,
           background: "linear-gradient(135deg, #f5e5a0 0%, #e8d580 100%)",
-          boxShadow: "2px 3px 8px rgba(0,0,0,0.25)",
+          boxShadow: "2px 3px 12px rgba(0,0,0,0.35)",
           transform: "rotate(-3deg)",
         }}
       >
         <p
           style={{
             fontFamily: "'Caveat', cursive",
-            fontSize: 11,
-            color: "#6a5030",
+            fontSize: 14,
+            color: "#5a4020",
             lineHeight: 1.3,
+            fontWeight: 700,
           }}
         >
           Now playing:
@@ -131,9 +132,10 @@ function StickyNote({ x, y }: { x: string; y: string }) {
         <p
           style={{
             fontFamily: "'Caveat', cursive",
-            fontSize: 10,
-            color: "#8a7050",
+            fontSize: 13,
+            color: "#7a6040",
             lineHeight: 1.3,
+            marginTop: 2,
           }}
         >
           Hollow Knight
@@ -146,8 +148,8 @@ function StickyNote({ x, y }: { x: string; y: string }) {
 /* Pencils cluster on the left of the desk */
 function Pencils() {
   return (
-    <div className="absolute hidden lg:block" style={{ left: "4%", top: "18%" }}>
-      <svg width="90" height="180" viewBox="0 0 90 180" className="opacity-[0.14]">
+    <div className="absolute hidden lg:block" style={{ left: "3%", top: "16%" }}>
+      <svg width="110" height="220" viewBox="0 0 90 180" className="opacity-[0.30]" style={{ filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.3))" }}>
         {/* Pencil 1 */}
         <g transform="rotate(-8 45 90)">
           <rect x="10" y="30" width="8" height="120" rx="1" fill="#e8c060" />
@@ -179,30 +181,31 @@ function Pencils() {
 /* Controller on the right side */
 function GameController() {
   return (
-    <div className="absolute hidden lg:block" style={{ right: "5%", top: "30%" }}>
+    <div className="absolute hidden lg:block" style={{ right: "4%", top: "22%" }}>
       <svg
-        width="100"
-        height="65"
+        width="130"
+        height="85"
         viewBox="0 0 100 65"
-        className="opacity-[0.12]"
+        className="opacity-[0.35]"
+        style={{ filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.4))" }}
       >
         <path
           d="M15 32 C15 14 25 5 50 5 C75 5 85 14 85 32 C85 50 75 60 68 60 L62 48 L38 48 L32 60 C25 60 15 50 15 32Z"
-          fill="#404040"
-          stroke="#606060"
+          fill="#555"
+          stroke="#777"
           strokeWidth="1.5"
         />
         {/* D-pad */}
-        <rect x="25" y="27" width="14" height="5" rx="1" fill="#303030" />
-        <rect x="30" y="22" width="5" height="14" rx="1" fill="#303030" />
+        <rect x="25" y="27" width="14" height="5" rx="1" fill="#444" />
+        <rect x="30" y="22" width="5" height="14" rx="1" fill="#444" />
         {/* Buttons */}
-        <circle cx="68" cy="24" r="3.5" fill="#d04040" />
-        <circle cx="76" cy="30" r="3.5" fill="#40a040" />
-        <circle cx="60" cy="30" r="3.5" fill="#4040d0" />
-        <circle cx="68" cy="36" r="3.5" fill="#d0a040" />
+        <circle cx="68" cy="24" r="3.5" fill="#e05555" />
+        <circle cx="76" cy="30" r="3.5" fill="#55c055" />
+        <circle cx="60" cy="30" r="3.5" fill="#5570e0" />
+        <circle cx="68" cy="36" r="3.5" fill="#e0c050" />
         {/* Sticks */}
-        <circle cx="38" cy="40" r="5" fill="#505050" stroke="#606060" strokeWidth="0.5" />
-        <circle cx="62" cy="40" r="5" fill="#505050" stroke="#606060" strokeWidth="0.5" />
+        <circle cx="38" cy="40" r="5" fill="#666" stroke="#888" strokeWidth="0.5" />
+        <circle cx="62" cy="40" r="5" fill="#666" stroke="#888" strokeWidth="0.5" />
       </svg>
     </div>
   );
@@ -211,25 +214,25 @@ function GameController() {
 /* Headphones on the right */
 function Headphones() {
   return (
-    <div className="absolute hidden lg:block" style={{ right: "3%", top: "55%" }}>
+    <div className="absolute hidden lg:block" style={{ right: "2%", top: "50%" }}>
       <svg
-        width="80"
-        height="70"
+        width="110"
+        height="95"
         viewBox="0 0 80 70"
-        className="opacity-[0.10]"
-        style={{ transform: "rotate(15deg)" }}
+        className="opacity-[0.30]"
+        style={{ transform: "rotate(15deg)", filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.3))" }}
       >
         <path
           d="M15 35 C15 15 25 5 40 5 C55 5 65 15 65 35"
           fill="none"
-          stroke="#404040"
+          stroke="#666"
           strokeWidth="4"
           strokeLinecap="round"
         />
-        <ellipse cx="15" cy="42" rx="8" ry="14" fill="#353535" />
-        <ellipse cx="65" cy="42" rx="8" ry="14" fill="#353535" />
-        <ellipse cx="15" cy="42" rx="5" ry="10" fill="#505050" />
-        <ellipse cx="65" cy="42" rx="5" ry="10" fill="#505050" />
+        <ellipse cx="15" cy="42" rx="8" ry="14" fill="#555" />
+        <ellipse cx="65" cy="42" rx="8" ry="14" fill="#555" />
+        <ellipse cx="15" cy="42" rx="5" ry="10" fill="#777" />
+        <ellipse cx="65" cy="42" rx="5" ry="10" fill="#777" />
       </svg>
     </div>
   );
@@ -238,15 +241,15 @@ function Headphones() {
 /* Mechanical keyboard with subtle RGB glow */
 function MiniKeyboard() {
   return (
-    <div className="absolute hidden lg:block" style={{ right: "8%", bottom: "15%" }}>
+    <div className="absolute hidden lg:block" style={{ right: "5%", bottom: "12%" }}>
       <svg
-        width="120"
-        height="45"
+        width="160"
+        height="60"
         viewBox="0 0 120 45"
-        className="opacity-[0.10]"
-        style={{ transform: "rotate(-5deg)" }}
+        className="opacity-[0.32]"
+        style={{ transform: "rotate(-5deg)", filter: "drop-shadow(0 3px 10px rgba(0,0,0,0.35))" }}
       >
-        <rect x="0" y="0" width="120" height="45" rx="4" fill="#303030" />
+        <rect x="0" y="0" width="120" height="45" rx="4" fill="#4a4a4a" />
         {/* Key rows */}
         {[0, 1, 2].map((row) =>
           Array.from({ length: 10 }).map((_, col) => (
@@ -257,12 +260,12 @@ function MiniKeyboard() {
               width="9"
               height="10"
               rx="1.5"
-              fill="#404040"
+              fill="#5c5c5c"
             />
           ))
         )}
-        {/* Subtle RGB underglow */}
-        <rect x="0" y="42" width="120" height="3" rx="1" fill="url(#rgbGlow)" opacity="0.4" />
+        {/* RGB underglow */}
+        <rect x="0" y="42" width="120" height="3" rx="1" fill="url(#rgbGlow)" opacity="0.7" />
         <defs>
           <linearGradient id="rgbGlow" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="#e06060" />
@@ -286,12 +289,12 @@ function SketchbookPage() {
       <div
         className="rounded-sm"
         style={{
-          width: 80,
-          height: 100,
+          width: 100,
+          height: 120,
           background: "linear-gradient(135deg, #f5edd8 0%, #e8dcc0 100%)",
-          boxShadow: "3px 4px 10px rgba(0,0,0,0.2)",
-          opacity: 0.12,
-          filter: "blur(0.5px)",
+          boxShadow: "3px 4px 12px rgba(0,0,0,0.3)",
+          opacity: 0.28,
+          filter: "blur(0.3px)",
           overflow: "hidden",
         }}
       >
