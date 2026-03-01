@@ -20,8 +20,16 @@ const stats = [
 ];
 
 const fadeUp = {
-  initial: { y: 15, opacity: 0 },
+  initial: { y: 20, opacity: 0 },
   animate: { y: 0, opacity: 1 },
+};
+
+const staggerContainer = {
+  animate: {
+    transition: {
+      staggerChildren: 0.1
+    }
+  }
 };
 
 export function ProfileSection() {
@@ -54,19 +62,30 @@ export function ProfileSection() {
           transition={{ delay: 0.2 }}
         >
           {/* Avatar with hand-drawn frame */}
-          <div className="relative">
-            <div
+          <motion.div 
+            className="relative"
+            whileHover={{ scale: 1.05, rotate: 2 }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+          >
+            <motion.div
               className="flex h-36 w-36 items-center justify-center overflow-hidden rounded-full sm:h-44 sm:w-44"
               style={{
                 border: "3px solid var(--ink)",
                 borderRadius: "255px 15px 225px 15px / 15px 225px 15px 255px",
                 background: "var(--secondary)",
               }}
+              whileHover={{ borderRadius: "50%" }}
+              transition={{ duration: 0.3 }}
             >
-              <span className="font-sans text-5xl font-bold" style={{ color: "var(--ink)" }}>
+              <motion.span 
+                className="font-sans text-5xl font-bold" 
+                style={{ color: "var(--ink)" }}
+                whileHover={{ scale: 1.1 }}
+                transition={{ type: "spring", stiffness: 400 }}
+              >
                 IA
-              </span>
-            </div>
+              </motion.span>
+            </motion.div>
             {/* Doodles around avatar */}
             <svg className="absolute -top-3 -left-3 opacity-50" width="24" height="24" viewBox="0 0 24 24">
               <text x="0" y="18" fontFamily="monospace" fontSize="16" fill="var(--primary)">{"{"}</text>
@@ -98,22 +117,35 @@ export function ProfileSection() {
               { x: 42, y: -8, size: 5 },
               { x: 48, y: 30, size: 4 },
             ].map((star, i) => (
-              <svg
+              <motion.svg
                 key={i}
                 className="absolute opacity-30"
                 style={{ left: `${star.x}px`, top: `${star.y}px` }}
                 width={star.size * 3}
                 height={star.size * 3}
                 viewBox="0 0 12 12"
+                initial={{ scale: 0, rotate: -180 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ 
+                  delay: 0.5 + i * 0.1, 
+                  type: "spring",
+                  stiffness: 200,
+                  damping: 15
+                }}
+                whileHover={{ 
+                  scale: 1.3, 
+                  rotate: 180,
+                  opacity: 0.6
+                }}
               >
                 <path
                   d="M6 1 L7.5 4.5 L11 5 L8.5 7.5 L9 11 L6 9.5 L3 11 L3.5 7.5 L1 5 L4.5 4.5 Z"
                   fill="var(--highlight-yellow)"
                   stroke="none"
                 />
-              </svg>
+              </motion.svg>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* Info side */}
@@ -152,17 +184,26 @@ export function ProfileSection() {
           {/* Identity chips */}
           <motion.div
             className="flex flex-wrap gap-2"
+            variants={staggerContainer}
+            initial="initial"
+            animate="animate"
             {...fadeUp}
             transition={{ delay: 0.5 }}
           >
-            {identityChips.map((chip) => (
-              <Badge
+            {identityChips.map((chip, i) => (
+              <motion.div
                 key={chip}
-                variant="secondary"
-                className="hand-drawn-border bg-secondary px-3 py-1 font-serif text-xs text-secondary-foreground sm:text-sm"
+                variants={fadeUp}
+                whileHover={{ scale: 1.1, rotate: i % 2 === 0 ? 2 : -2 }}
+                whileTap={{ scale: 0.95 }}
               >
-                {chip}
-              </Badge>
+                <Badge
+                  variant="secondary"
+                  className="hand-drawn-border bg-secondary px-3 py-1 font-serif text-xs text-secondary-foreground sm:text-sm cursor-pointer"
+                >
+                  {chip}
+                </Badge>
+              </motion.div>
             ))}
           </motion.div>
 

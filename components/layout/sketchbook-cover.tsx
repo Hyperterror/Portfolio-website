@@ -12,7 +12,7 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
       className="flex min-h-screen items-center justify-center px-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 1 }}
+      transition={{ duration: 1.2, ease: "easeOut" }}
     >
       <motion.button
         onClick={onOpen}
@@ -28,13 +28,22 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
             inset 0 -3px 0 rgba(0,0,0,0.15)
           `,
         }}
-        whileHover={{
-          scale: 1.015,
-          boxShadow:
-            "0 30px 80px rgba(0,0,0,0.5), 0 0 100px rgba(220,170,80,0.10), inset 0 2px 0 rgba(255,220,160,0.10), inset 0 -3px 0 rgba(0,0,0,0.15)",
+        initial={{ scale: 0.9, y: 30 }}
+        animate={{ scale: 1, y: 0 }}
+        transition={{ 
+          type: "spring",
+          stiffness: 100,
+          damping: 15,
+          delay: 0.2
         }}
-        whileTap={{ scale: 0.99 }}
-        transition={{ type: "spring", stiffness: 200, damping: 22 }}
+        whileHover={{
+          scale: 1.02,
+          y: -5,
+          boxShadow:
+            "0 35px 90px rgba(0,0,0,0.6), 0 0 120px rgba(220,170,80,0.15), inset 0 2px 0 rgba(255,220,160,0.12), inset 0 -3px 0 rgba(0,0,0,0.15)",
+          transition: { type: "spring", stiffness: 300, damping: 20 }
+        }}
+        whileTap={{ scale: 0.98, y: 0 }}
       >
         {/* Kraft-paper / leather grain overlay */}
         <div
@@ -95,11 +104,14 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
         {/* Corner identity icons */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
           {/* Top-left: Pencil/pen */}
-          <svg
+          <motion.svg
             className="absolute top-5 left-14 opacity-20 sm:left-16"
             width="24"
             height="24"
             viewBox="0 0 24 24"
+            initial={{ opacity: 0, x: -10, rotate: -45 }}
+            animate={{ opacity: 0.2, x: 0, rotate: 0 }}
+            transition={{ delay: 0.5, duration: 0.8, type: "spring" }}
           >
             <path
               d="M17 3l4 4L7 21H3v-4L17 3z"
@@ -109,14 +121,17 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
               strokeLinejoin="round"
             />
             <line x1="14" y1="6" x2="18" y2="10" stroke="#c8a878" strokeWidth="1" />
-          </svg>
+          </motion.svg>
 
           {/* Top-right: pixel heart (gamer) */}
-          <svg
+          <motion.svg
             className="absolute top-5 right-5 opacity-20 sm:right-6"
             width="22"
             height="20"
             viewBox="0 0 22 20"
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 0.2, scale: 1 }}
+            transition={{ delay: 0.6, duration: 0.6, type: "spring", stiffness: 200 }}
           >
             <path
               d="M11 18 C6 13 1 9 1 5 A4.5 4.5 0 0 1 5.5 0.5 C7.5 0.5 9.5 2 11 4 C12.5 2 14.5 0.5 16.5 0.5 A4.5 4.5 0 0 1 21 5 C21 9 16 13 11 18Z"
@@ -124,14 +139,17 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
               stroke="#c8a878"
               strokeWidth="1.2"
             />
-          </svg>
+          </motion.svg>
 
           {/* Bottom-left: Shield (cybersecurity) */}
-          <svg
+          <motion.svg
             className="absolute bottom-6 left-14 opacity-20 sm:left-16"
             width="22"
             height="26"
             viewBox="0 0 22 26"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 0.2, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.8 }}
           >
             <path
               d="M11 1L2 5v8c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5L11 1z"
@@ -147,14 +165,17 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-          </svg>
+          </motion.svg>
 
           {/* Bottom-right: Terminal/braces (code) */}
-          <svg
+          <motion.svg
             className="absolute bottom-6 right-5 opacity-20 sm:right-6"
             width="28"
             height="24"
             viewBox="0 0 28 24"
+            initial={{ opacity: 0, x: 10 }}
+            animate={{ opacity: 0.2, x: 0 }}
+            transition={{ delay: 0.8, duration: 0.8 }}
           >
             <path
               d="M4 2 C2 2 1 3 1 5 L1 9 C1 10 0 11 0 12 C0 13 1 14 1 15 L1 19 C1 21 2 22 4 22"
@@ -180,7 +201,7 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
             >
               /&gt;
             </text>
-          </svg>
+          </motion.svg>
         </div>
 
         {/* Title */}
@@ -191,9 +212,14 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
             textShadow:
               "0 2px 10px rgba(0,0,0,0.4), 0 0 30px rgba(220,180,80,0.08)",
           }}
-          initial={{ y: 12, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
+          initial={{ y: 20, opacity: 0, scale: 0.9 }}
+          animate={{ y: 0, opacity: 1, scale: 1 }}
+          transition={{ 
+            delay: 0.4, 
+            duration: 0.8, 
+            type: "spring",
+            stiffness: 100
+          }}
         >
           {"Ishit's Workspace"}
         </motion.h1>
@@ -202,9 +228,9 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
         <motion.p
           className="relative z-10 max-w-sm text-center font-serif text-base tracking-wide sm:text-lg"
           style={{ color: "#c8b088" }}
-          initial={{ y: 12, opacity: 0 }}
+          initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.8, ease: "easeOut" }}
+          transition={{ delay: 0.6, duration: 0.8 }}
         >
           Tech student &middot; Artist &middot; Gamer &middot; Security & AI
           builder
@@ -216,28 +242,30 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
           style={{ borderTop: "1px solid rgba(200,170,120,0.2)" }}
           initial={{ scaleX: 0, opacity: 0 }}
           animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ delay: 0.7, duration: 0.6 }}
+          transition={{ delay: 0.8, duration: 0.8, ease: "easeInOut" }}
         />
 
         {/* Open cue - more inviting */}
         <motion.div
           className="relative z-10 mt-3 flex flex-col items-center gap-2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1, duration: 0.8 }}
         >
-          <span
+          <motion.span
             className="font-serif text-sm tracking-widest"
             style={{ color: "#a08860" }}
+            animate={{ opacity: [0.7, 1, 0.7] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           >
             Click to open my sketchbook
-          </span>
+          </motion.span>
           <motion.svg
             width="20"
             height="20"
             viewBox="0 0 20 20"
             fill="none"
-            animate={{ y: [0, 6, 0] }}
+            animate={{ y: [0, 8, 0] }}
             transition={{
               duration: 2,
               repeat: Infinity,

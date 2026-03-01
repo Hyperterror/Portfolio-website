@@ -25,14 +25,15 @@ function DustMote({
         top: `${y}%`,
         width: size,
         height: size,
-        background: "rgba(255,210,130,0.35)",
-        boxShadow: `0 0 ${size * 2}px ${size}px rgba(255,190,100,0.12)`,
+        background: "rgba(255,210,130,0.4)",
+        boxShadow: `0 0 ${size * 3}px ${size * 1.5}px rgba(255,190,100,0.15)`,
+        filter: "blur(0.5px)",
       }}
       animate={{
         y: [0, -60 - Math.random() * 40, -120 - Math.random() * 60],
         x: [0, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 50],
-        opacity: [0, 0.7, 0],
-        scale: [0.3, 1, 0.5],
+        opacity: [0, 0.8, 0],
+        scale: [0.3, 1.2, 0.5],
       }}
       transition={{
         duration,
@@ -62,16 +63,17 @@ function Ember({
       style={{
         left: `${x}%`,
         top: `${y}%`,
-        width: 2,
-        height: 2,
-        background: "rgba(255,160,60,0.6)",
-        boxShadow: "0 0 4px 2px rgba(255,140,40,0.2)",
+        width: 3,
+        height: 3,
+        background: "rgba(255,160,60,0.8)",
+        boxShadow: "0 0 8px 4px rgba(255,140,40,0.3)",
+        filter: "blur(0.5px)",
       }}
       animate={{
         y: [0, -30 - Math.random() * 20],
         x: [0, (Math.random() - 0.5) * 20],
-        opacity: [0, 0.9, 0.4, 0],
-        scale: [0.5, 1.2, 0.8, 0.2],
+        opacity: [0, 1, 0.5, 0],
+        scale: [0.5, 1.5, 1, 0.2],
       }}
       transition={{
         duration,
@@ -103,16 +105,17 @@ function SoftOrb({
         top: `${y}%`,
         width: size,
         height: size,
-        background: "radial-gradient(circle, rgba(255,200,120,0.08) 0%, transparent 70%)",
+        background: "radial-gradient(circle, rgba(255,200,120,0.12) 0%, transparent 70%)",
+        filter: "blur(20px)",
       }}
       animate={{
-        x: [0, 15, -10, 0],
-        y: [0, -12, 8, 0],
-        opacity: [0.3, 0.6, 0.4, 0.3],
-        scale: [0.9, 1.1, 0.95, 0.9],
+        x: [0, 20, -15, 0],
+        y: [0, -15, 10, 0],
+        opacity: [0.4, 0.7, 0.5, 0.4],
+        scale: [0.9, 1.2, 0.95, 0.9],
       }}
       transition={{
-        duration: 12 + Math.random() * 6,
+        duration: 15 + Math.random() * 8,
         delay,
         repeat: Infinity,
         ease: "easeInOut",
@@ -138,29 +141,29 @@ function ParticleField() {
       return currentSeed / 233280;
     };
 
-    const dustMotes = Array.from({ length: 25 }, (_, i) => ({
+    const dustMotes = Array.from({ length: 35 }, (_, i) => ({
       type: "dust" as const,
       x: seededRandom() * 100,
       y: 20 + seededRandom() * 70,
-      delay: seededRandom() * 8,
-      duration: 6 + seededRandom() * 6,
-      size: 1.5 + seededRandom() * 3,
+      delay: seededRandom() * 10,
+      duration: 6 + seededRandom() * 8,
+      size: 1.5 + seededRandom() * 4,
     }));
 
-    const embers = Array.from({ length: 15 }, (_, i) => ({
+    const embers = Array.from({ length: 25 }, (_, i) => ({
       type: "ember" as const,
       x: seededRandom() * 100,
       y: 30 + seededRandom() * 60,
-      delay: seededRandom() * 10,
-      duration: 4 + seededRandom() * 4,
+      delay: seededRandom() * 12,
+      duration: 4 + seededRandom() * 5,
     }));
 
-    const orbs = Array.from({ length: 6 }, (_, i) => ({
+    const orbs = Array.from({ length: 8 }, (_, i) => ({
       type: "orb" as const,
       x: 10 + seededRandom() * 80,
       y: 10 + seededRandom() * 80,
-      delay: seededRandom() * 4,
-      size: 60 + seededRandom() * 80,
+      delay: seededRandom() * 5,
+      size: 80 + seededRandom() * 120,
     }));
 
     return { dustMotes, embers, orbs };
@@ -519,77 +522,230 @@ export function DeskBackground({ children }: { children: React.ReactNode }) {
           "linear-gradient(170deg, #3a2518 0%, #2e1e12 30%, #241810 60%, #1a120c 100%)",
       }}
     >
-      {/* Warm ambient glow centered on notebook */}
+      {/* Enhanced warm ambient glow centered on notebook */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background: `
-            radial-gradient(ellipse 65% 55% at 50% 45%, rgba(255,180,80,0.10) 0%, transparent 70%),
-            radial-gradient(ellipse 40% 35% at 50% 45%, rgba(255,200,120,0.06) 0%, transparent 50%)
+            radial-gradient(ellipse 70% 60% at 50% 45%, rgba(255,180,80,0.15) 0%, transparent 70%),
+            radial-gradient(ellipse 45% 40% at 50% 45%, rgba(255,200,120,0.10) 0%, transparent 50%),
+            radial-gradient(ellipse 30% 25% at 50% 45%, rgba(255,220,140,0.08) 0%, transparent 40%)
           `,
         }}
       />
 
-      {/* Vignette - darker edges */}
-      <div
+      {/* Animated light rays */}
+      <motion.div
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(ellipse 70% 65% at 50% 50%, transparent 40%, rgba(10,6,2,0.6) 100%)",
+          background: `
+            radial-gradient(ellipse 80% 50% at 50% 40%, rgba(255,200,120,0.03) 0%, transparent 60%)
+          `,
+        }}
+        animate={{
+          opacity: [0.5, 0.8, 0.5],
+          scale: [1, 1.05, 1],
+        }}
+        transition={{
+          duration: 8,
+          repeat: Infinity,
+          ease: "easeInOut",
         }}
       />
 
-      {/* Subtle wood grain / desk mat texture */}
+      {/* Enhanced vignette - darker edges with color tint */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: `
+            radial-gradient(ellipse 75% 70% at 50% 50%, transparent 30%, rgba(10,6,2,0.5) 80%, rgba(5,3,1,0.8) 100%)
+          `,
+        }}
+      />
+
+      {/* Subtle animated noise overlay for texture */}
+      <motion.div
+        className="pointer-events-none absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+        }}
+        animate={{
+          opacity: [0.02, 0.04, 0.02],
+        }}
+        transition={{
+          duration: 5,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* Enhanced wood grain / desk mat texture */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.08]"
         style={{
           backgroundImage: `
             repeating-linear-gradient(
               92deg,
               transparent,
               transparent 80px,
-              rgba(140,100,50,0.12) 80px,
-              rgba(140,100,50,0.12) 81px
+              rgba(140,100,50,0.15) 80px,
+              rgba(140,100,50,0.15) 81px
             ),
             repeating-linear-gradient(
               88deg,
               transparent,
               transparent 130px,
-              rgba(100,70,30,0.08) 130px,
-              rgba(100,70,30,0.08) 131px
+              rgba(100,70,30,0.10) 130px,
+              rgba(100,70,30,0.10) 131px
+            ),
+            repeating-linear-gradient(
+              91deg,
+              transparent,
+              transparent 200px,
+              rgba(120,85,40,0.08) 200px,
+              rgba(120,85,40,0.08) 201px
             )
           `,
         }}
       />
 
-      {/* Desk elements - left side (art/drawing items) */}
-      <Pencils />
-      <SketchbookPage />
+      {/* Animated light spots (like lamp reflections) */}
+      <motion.div
+        className="pointer-events-none absolute"
+        style={{
+          left: "30%",
+          top: "20%",
+          width: "200px",
+          height: "200px",
+          background: "radial-gradient(circle, rgba(255,220,140,0.08) 0%, transparent 70%)",
+          filter: "blur(40px)",
+        }}
+        animate={{
+          opacity: [0.3, 0.6, 0.3],
+          scale: [1, 1.2, 1],
+        }}
+        transition={{
+          duration: 6,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
 
-      {/* Desk elements - right side (gaming/tech items) */}
-      <GameController />
-      <Headphones />
-      <MiniKeyboard />
-      <StickyNote x="82%" y="14%" />
+      <motion.div
+        className="pointer-events-none absolute"
+        style={{
+          right: "25%",
+          top: "30%",
+          width: "180px",
+          height: "180px",
+          background: "radial-gradient(circle, rgba(255,200,120,0.06) 0%, transparent 70%)",
+          filter: "blur(35px)",
+        }}
+        animate={{
+          opacity: [0.4, 0.7, 0.4],
+          scale: [1, 1.15, 1],
+        }}
+        transition={{
+          duration: 7,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: 1,
+        }}
+      />
 
-      {/* Retro pixel icons scattered very subtly */}
+      {/* Desk elements - left side (art/drawing items) with animations */}
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.5, duration: 1 }}
+      >
+        <Pencils />
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0, rotate: -10 }}
+        animate={{ opacity: 1, rotate: -8 }}
+        transition={{ delay: 0.7, duration: 1 }}
+      >
+        <SketchbookPage />
+      </motion.div>
+
+      {/* Desk elements - right side (gaming/tech items) with animations */}
+      <motion.div
+        initial={{ opacity: 0, x: 20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.6, duration: 1 }}
+      >
+        <GameController />
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.8, duration: 1 }}
+      >
+        <Headphones />
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.9, duration: 1 }}
+      >
+        <MiniKeyboard />
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
+        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+        transition={{ delay: 1, duration: 0.8, type: "spring" }}
+      >
+        <StickyNote x="82%" y="14%" />
+      </motion.div>
+
+      {/* Retro pixel icons scattered very subtly with pulse animation */}
       <div className="pointer-events-none absolute inset-0">
-        <PixelHeart x="8%" y="75%" />
-        <PixelCoin x="90%" y="72%" />
-        <PixelCharacter x="92%" y="82%" />
-        <PixelHeart x="88%" y="20%" />
-        <PixelCoin x="6%" y="40%" />
+        {[
+          { Component: PixelHeart, x: "8%", y: "75%", delay: 0 },
+          { Component: PixelCoin, x: "90%", y: "72%", delay: 0.5 },
+          { Component: PixelCharacter, x: "92%", y: "82%", delay: 1 },
+          { Component: PixelHeart, x: "88%", y: "20%", delay: 1.5 },
+          { Component: PixelCoin, x: "6%", y: "40%", delay: 2 },
+        ].map((item, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: item.delay + 1.2, duration: 0.6, type: "spring" }}
+          >
+            <motion.div
+              animate={{
+                opacity: [0.25, 0.35, 0.25],
+                scale: [1, 1.05, 1],
+              }}
+              transition={{
+                duration: 4 + i,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <item.Component x={item.x} y={item.y} />
+            </motion.div>
+          </motion.div>
+        ))}
       </div>
 
-      {/* Sparkles - very subtle */}
+      {/* Enhanced sparkles with varied animations */}
       <div className="pointer-events-none absolute inset-0">
-        <Sparkle x="15%" y="12%" delay={0} size={2.5} />
-        <Sparkle x="82%" y="18%" delay={1.2} size={2} />
-        <Sparkle x="10%" y="60%" delay={2.5} size={3} />
-        <Sparkle x="88%" y="55%" delay={0.8} size={2} />
-        <Sparkle x="50%" y="8%" delay={1.8} size={2.5} />
-        <Sparkle x="30%" y="85%" delay={3} size={2} />
-        <Sparkle x="72%" y="80%" delay={0.5} size={2.5} />
+        {[
+          { x: "15%", y: "12%", delay: 0, size: 2.5 },
+          { x: "82%", y: "18%", delay: 1.2, size: 2 },
+          { x: "10%", y: "60%", delay: 2.5, size: 3 },
+          { x: "88%", y: "55%", delay: 0.8, size: 2 },
+          { x: "50%", y: "8%", delay: 1.8, size: 2.5 },
+          { x: "30%", y: "85%", delay: 3, size: 2 },
+          { x: "72%", y: "80%", delay: 0.5, size: 2.5 },
+          { x: "40%", y: "25%", delay: 2, size: 2 },
+          { x: "65%", y: "70%", delay: 1.5, size: 2.5 },
+        ].map((sparkle, i) => (
+          <Sparkle key={i} {...sparkle} />
+        ))}
       </div>
 
       {/* Floating particles layer */}

@@ -23,17 +23,39 @@ export default function Home() {
         {!isOpen ? (
           <motion.div
             key="cover"
-            exit={{ opacity: 0, scale: 0.9, rotateZ: -2 }}
-            transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+            exit={{ 
+              opacity: 0, 
+              scale: 0.85, 
+              rotateY: -15,
+              rotateZ: -3,
+              transformOrigin: "left center"
+            }}
+            transition={{ 
+              duration: 1, 
+              ease: [0.43, 0.13, 0.23, 0.96]
+            }}
           >
             <SketchbookCover onOpen={() => setIsOpen(true)} />
           </motion.div>
         ) : (
           <motion.div
             key="shell"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+            initial={{ 
+              opacity: 0, 
+              scale: 0.85,
+              rotateY: 15,
+              transformOrigin: "left center"
+            }}
+            animate={{ 
+              opacity: 1, 
+              scale: 1,
+              rotateY: 0
+            }}
+            transition={{ 
+              duration: 1, 
+              ease: [0.43, 0.13, 0.23, 0.96],
+              opacity: { duration: 0.6 }
+            }}
           >
             <SketchbookShell
               activeTab={activeTab}

@@ -286,25 +286,48 @@ export function ProjectsSection() {
       </div>
 
       {/* Projects grid */}
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredProjects.map((project, i) => (
-          <motion.div
-            key={project.title}
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: i * 0.15 }}
-            style={{ transform: `rotate(${project.rotation}deg)` }}
-            whileHover={{ scale: 1.02, rotate: 0 }}
-          >
+      <AnimatePresence mode="wait">
+        <motion.div 
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          key={filter}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+        >
+          {filteredProjects.map((project, i) => (
+            <motion.div
+              key={project.title}
+              initial={{ y: 30, opacity: 0, scale: 0.9 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              exit={{ y: -30, opacity: 0, scale: 0.9 }}
+              transition={{ 
+                delay: i * 0.08,
+                type: "spring",
+                stiffness: 100,
+                damping: 15
+              }}
+              style={{ transform: `rotate(${project.rotation}deg)` }}
+              whileHover={{ 
+                scale: 1.05, 
+                rotate: 0,
+                zIndex: 10,
+                transition: { type: "spring", stiffness: 300, damping: 20 }
+              }}
+              whileTap={{ scale: 0.98 }}
+            >
             <Card className="relative overflow-visible border-none bg-card shadow-md">
               {/* Tape decoration */}
-              <div
+              <motion.div
                 className="absolute -top-3 left-1/2 h-5 w-16 -translate-x-1/2 rounded-sm"
                 style={{
                   background: project.tapeColor,
                   opacity: 0.7,
                   transform: `rotate(${project.rotation > 0 ? -3 : 3}deg)`,
                 }}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ delay: i * 0.08 + 0.2, duration: 0.4 }}
               />
 
               <CardHeader className="pb-3 pt-6">
@@ -380,7 +403,8 @@ export function ProjectsSection() {
             </Card>
           </motion.div>
         ))}
-      </div>
+      </motion.div>
+      </AnimatePresence>
 
       {/* Case study modal */}
       <AnimatePresence>
@@ -390,11 +414,15 @@ export function ProjectsSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
           >
             {/* Backdrop */}
-            <div
-              className="absolute inset-0 bg-background/80"
+            <motion.div
+              className="absolute inset-0 bg-background/80 backdrop-blur-sm"
               onClick={() => setSelectedProject(null)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
             />
 
             {/* Modal content */}
@@ -404,9 +432,14 @@ export function ProjectsSection() {
                 background: "var(--paper)",
                 border: "2px solid var(--border)",
               }}
-              initial={{ scale: 0.9, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 20 }}
+              initial={{ scale: 0.8, y: 50, opacity: 0, rotateX: -15 }}
+              animate={{ scale: 1, y: 0, opacity: 1, rotateX: 0 }}
+              exit={{ scale: 0.8, y: 50, opacity: 0, rotateX: 15 }}
+              transition={{ 
+                type: "spring",
+                stiffness: 300,
+                damping: 25
+              }}
             >
               {/* Close button */}
               <button
