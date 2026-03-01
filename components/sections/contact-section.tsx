@@ -266,8 +266,7 @@ export function ContactSection() {
         {...fadeUp}
         transition={{ delay: 0.3 }}
       >
-        Open to internships, research collaborations, security automation and
-        AI/ML projects.
+        Open to internships, research collaborations, security automation, and AI/ML projects.
       </motion.p>
 
       {/* Languages sticky note */}

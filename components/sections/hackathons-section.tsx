@@ -103,7 +103,7 @@ export function HackathonsSection() {
           <rect x="12" y="22" width="4" height="3" fill="none" stroke="var(--tab-yellow)" strokeWidth="1" />
           <rect x="10" y="25" width="8" height="2" rx="1" fill="none" stroke="var(--tab-yellow)" strokeWidth="1" />
         </svg>
-        <p className="font-serif text-sm" style={{ color: "var(--muted-foreground)" }}>
+        <p className="font-serif text-sm leading-relaxed" style={{ color: "var(--muted-foreground)" }}>
           Building, volunteering, and leading under time pressure
         </p>
       </div>

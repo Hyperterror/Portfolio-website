@@ -68,7 +68,7 @@ export function PlaygroundSection() {
       </div>
 
       <p
-        className="font-serif text-sm"
+        className="font-serif text-sm leading-relaxed"
         style={{ color: "var(--muted-foreground)" }}
       >
         The fun, experimental corner. Hover to explore.
@@ -82,7 +82,7 @@ export function PlaygroundSection() {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: i * 0.12 }}
-            whileHover={{ scale: 1.03, rotate: i % 2 === 0 ? 1 : -1 }}
+            whileHover={{ scale: 1.02, rotate: i % 2 === 0 ? 0.5 : -0.5, y: -2, transition: { duration: 0.3 } }}
           >
             <Card
               className="relative overflow-hidden border-none shadow-sm transition-shadow hover:shadow-md cursor-pointer h-full"
@@ -122,8 +122,38 @@ export function PlaygroundSection() {
         ))}
       </div>
 
-      {/* Easter egg comment (not visible in UI) */}
-      {/* TODO: pressing Ctrl+Shift+C toggles a cyberpunk color theme via state variable */}
+      {/* Retro gaming status bar */}
+      <motion.div
+        className="mt-2 rounded-md p-4"
+        style={{ background: "var(--secondary)", border: "1px dashed var(--border)" }}
+        initial={{ y: 15, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.5 }}
+      >
+        <div className="flex items-center gap-3 mb-3">
+          {/* Pixel hearts */}
+          {[1, 2, 3].map((h) => (
+            <svg key={h} width="16" height="14" viewBox="0 0 16 14">
+              <path d="M8 13 C4 9 0 6 0 3.5 A3.5 3.5 0 0 1 3.5 0 C5 0 6.5 1 8 3 C9.5 1 11 0 12.5 0 A3.5 3.5 0 0 1 16 3.5 C16 6 12 9 8 13Z" fill={h <= 2 ? "var(--tab-red)" : "var(--muted)"} />
+            </svg>
+          ))}
+          <span className="font-mono text-[10px]" style={{ color: "var(--muted-foreground)" }}>HP 2/3</span>
+        </div>
+        {/* XP bar */}
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-[10px] font-bold" style={{ color: "var(--ink)" }}>XP</span>
+          <div className="h-2.5 flex-1 overflow-hidden rounded-full" style={{ background: "var(--muted)" }}>
+            <motion.div
+              className="h-full rounded-full"
+              style={{ background: "var(--primary)" }}
+              initial={{ width: "0%" }}
+              animate={{ width: "72%" }}
+              transition={{ duration: 1.5, delay: 0.8, ease: "easeOut" }}
+            />
+          </div>
+          <span className="font-mono text-[10px]" style={{ color: "var(--muted-foreground)" }}>Lvl 3</span>
+        </div>
+      </motion.div>
     </div>
   );
 }
