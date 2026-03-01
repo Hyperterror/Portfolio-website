@@ -1,16 +1,57 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { DeskBackground } from "@/components/layout/desk-background";
+import { SketchbookCover } from "@/components/layout/sketchbook-cover";
+import { SketchbookShell, type TabId } from "@/components/layout/sketchbook-shell";
+import { ProfileSection } from "@/components/sections/profile-section";
+import { ProjectsSection } from "@/components/sections/projects-section";
+import { SkillsSection } from "@/components/sections/skills-section";
+import { HackathonsSection } from "@/components/sections/hackathons-section";
+import { CertificationsSection } from "@/components/sections/certifications-section";
+import { PlaygroundSection } from "@/components/sections/playground-section";
+import { ContactSection } from "@/components/sections/contact-section";
+
 export default function Home() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<TabId>("profile");
+
   return (
-    <div className="flex min-h-screen items-center justify-center font-sans">
-      <main className="flex w-full max-w-3xl flex-col items-center gap-8 px-6 py-16 text-center sm:items-start sm:text-left">
-        <div className="flex flex-col gap-4">
-          <h1 className="text-4xl font-bold tracking-tight">
-            Portfolio Website
-          </h1>
-          <p className="max-w-md text-lg text-muted-foreground">
-            To get started, send a prompt or modify this page directly.
-          </p>
-        </div>
-      </main>
-    </div>
+    <DeskBackground>
+      <AnimatePresence mode="wait">
+        {!isOpen ? (
+          <motion.div
+            key="cover"
+            exit={{ opacity: 0, scale: 0.85, rotateZ: -3 }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+          >
+            <SketchbookCover onOpen={() => setIsOpen(true)} />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="shell"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+          >
+            <SketchbookShell
+              activeTab={activeTab}
+              onTabChange={setActiveTab}
+            >
+              {{
+                profile: <ProfileSection />,
+                projects: <ProjectsSection />,
+                skills: <SkillsSection />,
+                hackathons: <HackathonsSection />,
+                certifications: <CertificationsSection />,
+                playground: <PlaygroundSection />,
+                contact: <ContactSection />,
+              }}
+            </SketchbookShell>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </DeskBackground>
   );
 }
