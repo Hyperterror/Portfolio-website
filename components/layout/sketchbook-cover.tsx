@@ -12,179 +12,246 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
       className="flex min-h-screen items-center justify-center px-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
+      transition={{ duration: 1 }}
     >
       <motion.button
         onClick={onOpen}
-        className="relative flex w-full max-w-xl cursor-pointer flex-col items-center justify-center gap-6 rounded-xl px-8 py-12 shadow-2xl sm:px-16 sm:py-16 md:px-24 md:py-20"
+        className="group relative flex w-full max-w-xl cursor-pointer flex-col items-center justify-center gap-5 rounded-xl px-8 py-12 sm:px-16 sm:py-16 md:px-24 md:py-20"
         style={{
           background:
-            "linear-gradient(145deg, #5a3a28 0%, #724a32 30%, #5a3a28 60%, #4a2e1e 100%)",
-          border: "3px solid #8a6040",
-          boxShadow:
-            "0 20px 60px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,200,140,0.08), inset 0 -2px 0 rgba(0,0,0,0.2)",
+            "linear-gradient(145deg, #6a4a34 0%, #7a5840 25%, #6a4a34 55%, #5a3c28 100%)",
+          border: "2.5px solid rgba(180,140,90,0.35)",
+          boxShadow: `
+            0 25px 70px rgba(0,0,0,0.5),
+            0 0 80px rgba(200,150,60,0.06),
+            inset 0 2px 0 rgba(255,220,160,0.08),
+            inset 0 -3px 0 rgba(0,0,0,0.15)
+          `,
         }}
-        whileHover={{ scale: 1.02, rotateZ: -0.5 }}
-        whileTap={{ scale: 0.98 }}
-        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+        whileHover={{
+          scale: 1.015,
+          boxShadow:
+            "0 30px 80px rgba(0,0,0,0.5), 0 0 100px rgba(220,170,80,0.10), inset 0 2px 0 rgba(255,220,160,0.10), inset 0 -3px 0 rgba(0,0,0,0.15)",
+        }}
+        whileTap={{ scale: 0.99 }}
+        transition={{ type: "spring", stiffness: 200, damping: 22 }}
       >
-        {/* Leather texture overlay */}
+        {/* Kraft-paper / leather grain overlay */}
         <div
-          className="pointer-events-none absolute inset-0 rounded-xl opacity-20"
+          className="pointer-events-none absolute inset-0 rounded-xl opacity-30"
           style={{
             backgroundImage: `
-              radial-gradient(circle at 20% 30%, rgba(255,220,160,0.06) 0%, transparent 50%),
-              radial-gradient(circle at 80% 70%, rgba(255,200,120,0.04) 0%, transparent 50%),
-              repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(0,0,0,0.03) 8px, rgba(0,0,0,0.03) 9px)
+              url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E")
             `,
           }}
         />
 
-        {/* Spine detail */}
+        {/* Inner gentle glow */}
+        <div
+          className="pointer-events-none absolute inset-0 rounded-xl"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 50% at 50% 40%, rgba(255,200,120,0.06) 0%, transparent 70%)",
+          }}
+        />
+
+        {/* Spine shadow on left */}
         <div
           className="absolute top-0 left-0 h-full w-10 rounded-l-xl"
           style={{
             background:
-              "linear-gradient(90deg, #3a2010 0%, #5a3a28 70%, transparent 100%)",
+              "linear-gradient(90deg, rgba(30,18,8,0.5) 0%, transparent 100%)",
           }}
         />
 
-        {/* Spiral binding holes */}
-        <div className="absolute top-0 left-6 flex h-full flex-col justify-evenly">
+        {/* Spiral binding */}
+        <div className="absolute top-0 left-5 flex h-full flex-col justify-evenly sm:left-6">
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="relative">
               <div
-                className="h-3.5 w-3.5 rounded-full"
+                className="h-3 w-3 rounded-full sm:h-3.5 sm:w-3.5"
                 style={{
-                  background: "#2a1a0e",
-                  border: "1.5px solid #8a7060",
-                  boxShadow: "inset 0 1px 3px rgba(0,0,0,0.5)",
+                  background: "#1a120c",
+                  border: "1.5px solid rgba(160,130,90,0.4)",
+                  boxShadow: "inset 0 1px 3px rgba(0,0,0,0.6)",
                 }}
               />
               <div
-                className="absolute -left-1 top-1/2 h-0.5 w-5 -translate-y-1/2"
-                style={{ background: "#9a8a7a" }}
+                className="absolute -left-1 top-1/2 h-[1.5px] w-4 -translate-y-1/2 sm:w-5"
+                style={{ background: "rgba(160,140,110,0.5)" }}
               />
             </div>
           ))}
         </div>
 
-        {/* Decorative stitching border */}
+        {/* Stitching border */}
         <div
-          className="pointer-events-none absolute inset-3 rounded-lg"
+          className="pointer-events-none absolute inset-3 rounded-lg sm:inset-4"
           style={{
-            border: "1.5px dashed rgba(200,160,100,0.2)",
+            border: "1.5px dashed rgba(200,170,120,0.18)",
           }}
         />
 
-        {/* Cover doodles with gaming flair */}
+        {/* Corner identity icons */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
-          {/* Controller icon */}
+          {/* Top-left: Pencil/pen */}
           <svg
-            className="absolute top-5 left-14 opacity-25"
-            width="36"
+            className="absolute top-5 left-14 opacity-20 sm:left-16"
+            width="24"
             height="24"
-            viewBox="0 0 36 24"
+            viewBox="0 0 24 24"
           >
             <path
-              d="M5 12 C5 5 10 2 18 2 C26 2 31 5 31 12 C31 19 26 22 22 22 L20 18 L16 18 L14 22 C10 22 5 19 5 12Z"
+              d="M17 3l4 4L7 21H3v-4L17 3z"
+              fill="none"
+              stroke="#c8a878"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+            <line x1="14" y1="6" x2="18" y2="10" stroke="#c8a878" strokeWidth="1" />
+          </svg>
+
+          {/* Top-right: pixel heart (gamer) */}
+          <svg
+            className="absolute top-5 right-5 opacity-20 sm:right-6"
+            width="22"
+            height="20"
+            viewBox="0 0 22 20"
+          >
+            <path
+              d="M11 18 C6 13 1 9 1 5 A4.5 4.5 0 0 1 5.5 0.5 C7.5 0.5 9.5 2 11 4 C12.5 2 14.5 0.5 16.5 0.5 A4.5 4.5 0 0 1 21 5 C21 9 16 13 11 18Z"
               fill="none"
               stroke="#c8a878"
               strokeWidth="1.2"
             />
-            <line x1="10" y1="10" x2="10" y2="14" stroke="#c8a878" strokeWidth="1" />
-            <line x1="8" y1="12" x2="12" y2="12" stroke="#c8a878" strokeWidth="1" />
-            <circle cx="24" cy="10" r="1.2" fill="#c8a878" />
-            <circle cx="27" cy="12" r="1.2" fill="#c8a878" />
           </svg>
 
-          {/* Star */}
-          <svg className="absolute top-7 right-10 opacity-25" width="20" height="20" viewBox="0 0 20 20">
-            <polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7" fill="none" stroke="#e8c060" strokeWidth="1" />
+          {/* Bottom-left: Shield (cybersecurity) */}
+          <svg
+            className="absolute bottom-6 left-14 opacity-20 sm:left-16"
+            width="22"
+            height="26"
+            viewBox="0 0 22 26"
+          >
+            <path
+              d="M11 1L2 5v8c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5L11 1z"
+              fill="none"
+              stroke="#c8a878"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M8 13l3 3 5-6"
+              fill="none"
+              stroke="#c8a878"
+              strokeWidth="1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
 
-          {/* Mushroom */}
-          <svg className="absolute bottom-10 left-14 opacity-20" width="26" height="28" viewBox="0 0 26 28">
-            <ellipse cx="13" cy="11" rx="11" ry="9" fill="none" stroke="#c8a878" strokeWidth="1" />
-            <circle cx="7" cy="9" r="3" fill="none" stroke="#c8a878" strokeWidth="0.8" />
-            <circle cx="17" cy="7" r="2.5" fill="none" stroke="#c8a878" strokeWidth="0.8" />
-            <rect x="8" y="18" width="10" height="7" rx="2" fill="none" stroke="#c8a878" strokeWidth="1" />
-          </svg>
-
-          {/* Curly brackets */}
-          <span className="absolute top-6 right-8 select-none font-mono text-2xl" style={{ color: "rgba(200,160,100,0.25)" }}>
-            {"{ }"}
-          </span>
-
-          {/* Coin */}
-          <svg className="absolute right-14 bottom-12 opacity-25" width="22" height="22" viewBox="0 0 22 22">
-            <circle cx="11" cy="11" r="9" fill="none" stroke="#e8c060" strokeWidth="1.2" />
-            <text x="11" y="15" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#e8c060">$</text>
-          </svg>
-
-          {/* Question block */}
-          <svg className="absolute bottom-16 right-24 opacity-20" width="22" height="22" viewBox="0 0 22 22">
-            <rect x="1" y="1" width="20" height="20" rx="2" fill="none" stroke="#c8a878" strokeWidth="1" />
-            <text x="11" y="16" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#c8a878">?</text>
+          {/* Bottom-right: Terminal/braces (code) */}
+          <svg
+            className="absolute bottom-6 right-5 opacity-20 sm:right-6"
+            width="28"
+            height="24"
+            viewBox="0 0 28 24"
+          >
+            <path
+              d="M4 2 C2 2 1 3 1 5 L1 9 C1 10 0 11 0 12 C0 13 1 14 1 15 L1 19 C1 21 2 22 4 22"
+              fill="none"
+              stroke="#c8a878"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M24 2 C26 2 27 3 27 5 L27 9 C27 10 28 11 28 12 C28 13 27 14 27 15 L27 19 C27 21 26 22 24 22"
+              fill="none"
+              stroke="#c8a878"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+            <text
+              x="14"
+              y="15"
+              textAnchor="middle"
+              fontSize="8"
+              fill="#c8a878"
+              fontFamily="monospace"
+            >
+              /&gt;
+            </text>
           </svg>
         </div>
 
         {/* Title */}
         <motion.h1
-          className="relative z-10 text-center font-sans text-4xl font-bold tracking-tight sm:text-5xl"
+          className="relative z-10 text-center font-sans text-4xl font-bold tracking-wide sm:text-5xl"
           style={{
-            color: "#f0d080",
-            textShadow: "0 2px 8px rgba(0,0,0,0.4)",
+            color: "#f2d898",
+            textShadow:
+              "0 2px 10px rgba(0,0,0,0.4), 0 0 30px rgba(220,180,80,0.08)",
           }}
-          initial={{ y: 10, opacity: 0 }}
+          initial={{ y: 12, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.6 }}
+          transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
         >
           {"Ishit's Workspace"}
         </motion.h1>
 
+        {/* Subtitle */}
         <motion.p
-          className="relative z-10 max-w-sm text-center font-serif text-base sm:text-lg"
-          style={{ color: "#c8a878" }}
-          initial={{ y: 10, opacity: 0 }}
+          className="relative z-10 max-w-sm text-center font-serif text-base tracking-wide sm:text-lg"
+          style={{ color: "#c8b088" }}
+          initial={{ y: 12, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.6 }}
+          transition={{ delay: 0.5, duration: 0.8, ease: "easeOut" }}
         >
           Tech student &middot; Artist &middot; Gamer &middot; Security & AI
           builder
         </motion.p>
 
-        {/* Divider line */}
-        <div className="relative z-10 my-2 w-32 border-t" style={{ borderColor: "rgba(200,160,100,0.25)" }} />
-
-        {/* Open cue */}
+        {/* Divider */}
         <motion.div
-          className="relative z-10 mt-4 flex flex-col items-center gap-2"
+          className="relative z-10 my-1 w-28 sm:w-32"
+          style={{ borderTop: "1px solid rgba(200,170,120,0.2)" }}
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={{ scaleX: 1, opacity: 1 }}
+          transition={{ delay: 0.7, duration: 0.6 }}
+        />
+
+        {/* Open cue - more inviting */}
+        <motion.div
+          className="relative z-10 mt-3 flex flex-col items-center gap-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.6 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
         >
           <span
-            className="font-serif text-sm tracking-widest uppercase"
-            style={{ color: "#9a8060" }}
+            className="font-serif text-sm tracking-widest"
+            style={{ color: "#a08860" }}
           >
-            Click to open
+            Click to open my sketchbook
           </span>
-          <svg
-            className="animate-pulse-arrow"
+          <motion.svg
             width="20"
             height="20"
             viewBox="0 0 20 20"
             fill="none"
+            animate={{ y: [0, 6, 0] }}
+            transition={{
+              duration: 2,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
           >
             <path
               d="M10 4 L10 14 M6 10 L10 14 L14 10"
-              stroke="#9a8060"
+              stroke="#a08860"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-          </svg>
+          </motion.svg>
         </motion.div>
       </motion.button>
     </motion.div>
