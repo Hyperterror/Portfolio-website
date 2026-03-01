@@ -129,10 +129,10 @@ export function SketchbookShell({ activeTab, onTabChange, onClose, children }: S
               <motion.div
                 key={activeTab}
                 custom={direction}
-                style={{ transformOrigin: direction >= 0 ? "right center" : "left center", transformStyle: "preserve-3d", backfaceVisibility: "hidden" }}
-                initial={{ rotateY: direction * -55, opacity: 0, scale: 0.97 }}
+                style={{ transformOrigin: "left center", transformStyle: "preserve-3d", backfaceVisibility: "hidden" }}
+                initial={{ rotateY: -55, opacity: 0, scale: 0.97 }}
                 animate={{ rotateY: 0, opacity: 1, scale: 1 }}
-                exit={{ rotateY: direction * 55, opacity: 0, scale: 0.97 }}
+                exit={{ rotateY: -55, opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.55, ease: [0.36, 0.07, 0.19, 0.97] }}
               >
                 {children[activeTab]}
