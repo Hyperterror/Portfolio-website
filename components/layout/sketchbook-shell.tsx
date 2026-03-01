@@ -98,23 +98,28 @@ export function SketchbookShell({
           style={{
             background: "var(--paper)",
             minHeight: "80vh",
+            boxShadow: "0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(160,120,70,0.15)",
           }}
         >
-          {/* Close button */}
+          {/* Close Book button - bottom right */}
           <button
             onClick={onClose}
-            className="absolute right-3 top-3 z-30 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full font-serif text-sm transition-all hover:scale-110 active:scale-95 md:right-4 md:top-4"
+            className="absolute bottom-4 right-4 z-30 flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 font-serif text-sm transition-all hover:scale-105 active:scale-95 md:bottom-5 md:right-6 md:px-5 md:py-2.5 md:text-base"
             style={{
-              background: "var(--ink)",
-              color: "var(--paper)",
-              border: "1.5px solid rgba(0,0,0,0.2)",
-              boxShadow: "0 2px 6px rgba(0,0,0,0.15)",
+              background: "linear-gradient(135deg, #4a3628 0%, #3a2518 100%)",
+              color: "#e8c8a0",
+              border: "1.5px solid rgba(200,160,100,0.3)",
+              boxShadow: "0 3px 10px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.05)",
             }}
             aria-label="Close sketchbook"
           >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M2 2l10 10M12 2L2 12" />
+            {/* Book icon */}
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M2 14V3a1 1 0 0 1 1-1h4l2 2h4a1 1 0 0 1 1 1v9" />
+              <path d="M2 14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1" />
+              <path d="M9 4v10" />
             </svg>
+            Close Book
           </button>
 
           {/* Spiral binding */}

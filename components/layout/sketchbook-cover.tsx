@@ -16,119 +16,126 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
     >
       <motion.button
         onClick={onOpen}
-        className="relative flex flex-col items-center justify-center gap-6 rounded-lg px-8 py-12 shadow-2xl cursor-pointer
-                   sm:px-16 sm:py-16 md:px-24 md:py-20 max-w-xl w-full"
+        className="relative flex w-full max-w-xl cursor-pointer flex-col items-center justify-center gap-6 rounded-xl px-8 py-12 shadow-2xl sm:px-16 sm:py-16 md:px-24 md:py-20"
         style={{
           background:
-            "linear-gradient(145deg, #2a2520 0%, #3d352e 40%, #2a2520 100%)",
-          border: "3px solid #4a3f35",
+            "linear-gradient(145deg, #5a3a28 0%, #724a32 30%, #5a3a28 60%, #4a2e1e 100%)",
+          border: "3px solid #8a6040",
+          boxShadow:
+            "0 20px 60px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,200,140,0.08), inset 0 -2px 0 rgba(0,0,0,0.2)",
         }}
         whileHover={{ scale: 1.02, rotateZ: -0.5 }}
         whileTap={{ scale: 0.98 }}
         transition={{ type: "spring", stiffness: 300, damping: 20 }}
       >
-        {/* Cover texture */}
+        {/* Leather texture overlay */}
         <div
-          className="pointer-events-none absolute inset-0 rounded-lg opacity-30"
+          className="pointer-events-none absolute inset-0 rounded-xl opacity-20"
           style={{
-            backgroundImage: `radial-gradient(circle at 20% 30%, rgba(255,255,255,0.03) 0%, transparent 50%),
-            radial-gradient(circle at 80% 70%, rgba(255,255,255,0.02) 0%, transparent 50%)`,
+            backgroundImage: `
+              radial-gradient(circle at 20% 30%, rgba(255,220,160,0.06) 0%, transparent 50%),
+              radial-gradient(circle at 80% 70%, rgba(255,200,120,0.04) 0%, transparent 50%),
+              repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(0,0,0,0.03) 8px, rgba(0,0,0,0.03) 9px)
+            `,
           }}
         />
 
         {/* Spine detail */}
         <div
-          className="absolute top-0 left-0 h-full w-8 rounded-l-lg"
+          className="absolute top-0 left-0 h-full w-10 rounded-l-xl"
           style={{
             background:
-              "linear-gradient(90deg, #1a1510 0%, #2a2520 60%, transparent 100%)",
+              "linear-gradient(90deg, #3a2010 0%, #5a3a28 70%, transparent 100%)",
           }}
         />
 
         {/* Spiral binding holes */}
         <div className="absolute top-0 left-6 flex h-full flex-col justify-evenly">
           {Array.from({ length: 8 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-3 w-3 rounded-full border border-gray-600"
-              style={{ background: "#1a1510" }}
-            />
+            <div key={i} className="relative">
+              <div
+                className="h-3.5 w-3.5 rounded-full"
+                style={{
+                  background: "#2a1a0e",
+                  border: "1.5px solid #8a7060",
+                  boxShadow: "inset 0 1px 3px rgba(0,0,0,0.5)",
+                }}
+              />
+              <div
+                className="absolute -left-1 top-1/2 h-0.5 w-5 -translate-y-1/2"
+                style={{ background: "#9a8a7a" }}
+              />
+            </div>
           ))}
         </div>
 
-        {/* Cover doodles */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg">
-          {/* Brackets { } */}
-          <span className="absolute top-6 right-8 font-mono text-2xl text-amber-700/40 select-none">
+        {/* Decorative stitching border */}
+        <div
+          className="pointer-events-none absolute inset-3 rounded-lg"
+          style={{
+            border: "1.5px dashed rgba(200,160,100,0.2)",
+          }}
+        />
+
+        {/* Cover doodles with gaming flair */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
+          {/* Controller icon */}
+          <svg
+            className="absolute top-5 left-14 opacity-25"
+            width="36"
+            height="24"
+            viewBox="0 0 36 24"
+          >
+            <path
+              d="M5 12 C5 5 10 2 18 2 C26 2 31 5 31 12 C31 19 26 22 22 22 L20 18 L16 18 L14 22 C10 22 5 19 5 12Z"
+              fill="none"
+              stroke="#c8a878"
+              strokeWidth="1.2"
+            />
+            <line x1="10" y1="10" x2="10" y2="14" stroke="#c8a878" strokeWidth="1" />
+            <line x1="8" y1="12" x2="12" y2="12" stroke="#c8a878" strokeWidth="1" />
+            <circle cx="24" cy="10" r="1.2" fill="#c8a878" />
+            <circle cx="27" cy="12" r="1.2" fill="#c8a878" />
+          </svg>
+
+          {/* Star */}
+          <svg className="absolute top-7 right-10 opacity-25" width="20" height="20" viewBox="0 0 20 20">
+            <polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7" fill="none" stroke="#e8c060" strokeWidth="1" />
+          </svg>
+
+          {/* Mushroom */}
+          <svg className="absolute bottom-10 left-14 opacity-20" width="26" height="28" viewBox="0 0 26 28">
+            <ellipse cx="13" cy="11" rx="11" ry="9" fill="none" stroke="#c8a878" strokeWidth="1" />
+            <circle cx="7" cy="9" r="3" fill="none" stroke="#c8a878" strokeWidth="0.8" />
+            <circle cx="17" cy="7" r="2.5" fill="none" stroke="#c8a878" strokeWidth="0.8" />
+            <rect x="8" y="18" width="10" height="7" rx="2" fill="none" stroke="#c8a878" strokeWidth="1" />
+          </svg>
+
+          {/* Curly brackets */}
+          <span className="absolute top-6 right-8 select-none font-mono text-2xl" style={{ color: "rgba(200,160,100,0.25)" }}>
             {"{ }"}
           </span>
 
-          {/* Blockchain hexagon */}
-          <svg
-            className="absolute bottom-12 left-14 opacity-30"
-            width="36"
-            height="36"
-            viewBox="0 0 36 36"
-          >
-            <polygon
-              points="18,2 32,10 32,26 18,34 4,26 4,10"
-              fill="none"
-              stroke="#d4a04a"
-              strokeWidth="1.5"
-            />
-            <text
-              x="18"
-              y="21"
-              textAnchor="middle"
-              fill="#d4a04a"
-              fontSize="8"
-              fontFamily="monospace"
-            >
-              BC
-            </text>
+          {/* Coin */}
+          <svg className="absolute right-14 bottom-12 opacity-25" width="22" height="22" viewBox="0 0 22 22">
+            <circle cx="11" cy="11" r="9" fill="none" stroke="#e8c060" strokeWidth="1.2" />
+            <text x="11" y="15" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#e8c060">$</text>
           </svg>
 
-          {/* Shield icon */}
-          <svg
-            className="absolute right-14 bottom-16 opacity-30"
-            width="28"
-            height="32"
-            viewBox="0 0 28 32"
-          >
-            <path
-              d="M14 2 L26 8 L26 18 C26 25 14 30 14 30 C14 30 2 25 2 18 L2 8 Z"
-              fill="none"
-              stroke="#6b9e6b"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M10 16 L13 19 L19 13"
-              stroke="#6b9e6b"
-              strokeWidth="1.5"
-              fill="none"
-            />
-          </svg>
-
-          {/* Game controller mini */}
-          <svg
-            className="absolute top-10 left-16 opacity-30"
-            width="32"
-            height="22"
-            viewBox="0 0 32 22"
-          >
-            <path
-              d="M4 10 C4 4 8 2 16 2 C24 2 28 4 28 10 C28 16 24 20 20 20 L18 16 L14 16 L12 20 C8 20 4 16 4 10Z"
-              fill="none"
-              stroke="#8b7355"
-              strokeWidth="1"
-            />
+          {/* Question block */}
+          <svg className="absolute bottom-16 right-24 opacity-20" width="22" height="22" viewBox="0 0 22 22">
+            <rect x="1" y="1" width="20" height="20" rx="2" fill="none" stroke="#c8a878" strokeWidth="1" />
+            <text x="11" y="16" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#c8a878">?</text>
           </svg>
         </div>
 
         {/* Title */}
         <motion.h1
           className="relative z-10 text-center font-sans text-4xl font-bold tracking-tight sm:text-5xl"
-          style={{ color: "#e8c36a" }}
+          style={{
+            color: "#f0d080",
+            textShadow: "0 2px 8px rgba(0,0,0,0.4)",
+          }}
           initial={{ y: 10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.3, duration: 0.6 }}
@@ -138,7 +145,7 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
 
         <motion.p
           className="relative z-10 max-w-sm text-center font-serif text-base sm:text-lg"
-          style={{ color: "#a89070" }}
+          style={{ color: "#c8a878" }}
           initial={{ y: 10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.6 }}
@@ -147,16 +154,19 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
           builder
         </motion.p>
 
-        {/* Scroll to open cue */}
+        {/* Divider line */}
+        <div className="relative z-10 my-2 w-32 border-t" style={{ borderColor: "rgba(200,160,100,0.25)" }} />
+
+        {/* Open cue */}
         <motion.div
-          className="relative z-10 mt-8 flex flex-col items-center gap-2"
+          className="relative z-10 mt-4 flex flex-col items-center gap-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 0.6 }}
         >
           <span
             className="font-serif text-sm tracking-widest uppercase"
-            style={{ color: "#7a6a5a" }}
+            style={{ color: "#9a8060" }}
           >
             Click to open
           </span>
@@ -169,7 +179,7 @@ export function SketchbookCover({ onOpen }: SketchbookCoverProps) {
           >
             <path
               d="M10 4 L10 14 M6 10 L10 14 L14 10"
-              stroke="#7a6a5a"
+              stroke="#9a8060"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
