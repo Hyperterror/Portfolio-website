@@ -19,22 +19,25 @@ export default function Home() {
 
   return (
     <DeskBackground>
-      <AnimatePresence mode="wait">
-        {!isOpen ? (
-          <motion.div
-            key="cover"
-            exit={{ opacity: 0, scale: 0.92, rotateZ: -1.5 }}
-            transition={{ duration: 0.9, ease: [0.4, 0, 0.15, 1] }}
-          >
-            <SketchbookCover onOpen={() => setIsOpen(true)} />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="shell"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: [0.22, 0.08, 0.25, 1] }}
-          >
+      <div style={{ perspective: "1800px" }}>
+        <AnimatePresence mode="wait">
+          {!isOpen ? (
+            <motion.div
+              key="cover"
+              style={{ transformOrigin: "left center", transformStyle: "preserve-3d" }}
+              exit={{ rotateY: -90, opacity: 0 }}
+              transition={{ duration: 1, ease: [0.4, 0.0, 0.2, 1] }}
+            >
+              <SketchbookCover onOpen={() => setIsOpen(true)} />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="shell"
+              style={{ transformOrigin: "left center", transformStyle: "preserve-3d" }}
+              initial={{ rotateY: 70, opacity: 0 }}
+              animate={{ rotateY: 0, opacity: 1 }}
+              transition={{ duration: 1, ease: [0.25, 0.1, 0.2, 1] }}
+            >
             <SketchbookShell
               activeTab={activeTab}
               onTabChange={setActiveTab}
@@ -51,8 +54,9 @@ export default function Home() {
               }}
             </SketchbookShell>
           </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </div>
     </DeskBackground>
   );
 }

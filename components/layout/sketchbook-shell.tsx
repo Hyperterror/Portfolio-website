@@ -124,15 +124,16 @@ export function SketchbookShell({ activeTab, onTabChange, onClose, children }: S
           </div>
 
           {/* Page content area */}
-          <div className="relative px-4 py-8 pb-24 sm:py-10 sm:pl-14 sm:pr-6 md:pl-16 md:pr-10">
+          <div className="relative px-4 py-8 pb-24 sm:py-10 sm:pl-14 sm:pr-6 md:pl-16 md:pr-10" style={{ perspective: "1400px" }}>
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={activeTab}
                 custom={direction}
-                initial={{ x: direction * 50, opacity: 0, rotateZ: direction * 0.6 }}
-                animate={{ x: 0, opacity: 1, rotateZ: 0 }}
-                exit={{ x: direction * -50, opacity: 0, rotateZ: direction * -0.6 }}
-                transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
+                style={{ transformOrigin: direction >= 0 ? "left center" : "right center", transformStyle: "preserve-3d", backfaceVisibility: "hidden" }}
+                initial={{ rotateY: direction * 60, opacity: 0, scale: 0.96 }}
+                animate={{ rotateY: 0, opacity: 1, scale: 1 }}
+                exit={{ rotateY: direction * -60, opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.55, ease: [0.36, 0.07, 0.19, 0.97] }}
               >
                 {children[activeTab]}
               </motion.div>
