@@ -1,6 +1,187 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useMemo } from "react";
+
+/* Floating dust mote -- drifts slowly upward and fades */
+function DustMote({
+  x,
+  y,
+  delay,
+  duration,
+  size,
+}: {
+  x: number;
+  y: number;
+  delay: number;
+  duration: number;
+  size: number;
+}) {
+  return (
+    <motion.div
+      className="absolute rounded-full"
+      style={{
+        left: `${x}%`,
+        top: `${y}%`,
+        width: size,
+        height: size,
+        background: "rgba(255,210,130,0.35)",
+        boxShadow: `0 0 ${size * 2}px ${size}px rgba(255,190,100,0.12)`,
+      }}
+      animate={{
+        y: [0, -60 - Math.random() * 40, -120 - Math.random() * 60],
+        x: [0, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 50],
+        opacity: [0, 0.7, 0],
+        scale: [0.3, 1, 0.5],
+      }}
+      transition={{
+        duration,
+        delay,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+    />
+  );
+}
+
+/* Warm ember -- small glowing dot that floats and pulses */
+function Ember({
+  x,
+  y,
+  delay,
+  duration,
+}: {
+  x: number;
+  y: number;
+  delay: number;
+  duration: number;
+}) {
+  return (
+    <motion.div
+      className="absolute rounded-full"
+      style={{
+        left: `${x}%`,
+        top: `${y}%`,
+        width: 2,
+        height: 2,
+        background: "rgba(255,160,60,0.6)",
+        boxShadow: "0 0 4px 2px rgba(255,140,40,0.2)",
+      }}
+      animate={{
+        y: [0, -30 - Math.random() * 20],
+        x: [0, (Math.random() - 0.5) * 20],
+        opacity: [0, 0.9, 0.4, 0],
+        scale: [0.5, 1.2, 0.8, 0.2],
+      }}
+      transition={{
+        duration,
+        delay,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+    />
+  );
+}
+
+/* Soft orb -- larger slow-moving ambient light */
+function SoftOrb({
+  x,
+  y,
+  delay,
+  size,
+}: {
+  x: number;
+  y: number;
+  delay: number;
+  size: number;
+}) {
+  return (
+    <motion.div
+      className="absolute rounded-full"
+      style={{
+        left: `${x}%`,
+        top: `${y}%`,
+        width: size,
+        height: size,
+        background: "radial-gradient(circle, rgba(255,200,120,0.08) 0%, transparent 70%)",
+      }}
+      animate={{
+        x: [0, 15, -10, 0],
+        y: [0, -12, 8, 0],
+        opacity: [0.3, 0.6, 0.4, 0.3],
+        scale: [0.9, 1.1, 0.95, 0.9],
+      }}
+      transition={{
+        duration: 12 + Math.random() * 6,
+        delay,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+    />
+  );
+}
+
+/* Particle field generator -- creates random dust motes, embers, and orbs */
+function ParticleField() {
+  const particles = useMemo(() => {
+    const dustMotes = Array.from({ length: 25 }, (_, i) => ({
+      type: "dust" as const,
+      x: Math.random() * 100,
+      y: 20 + Math.random() * 70,
+      delay: Math.random() * 8,
+      duration: 6 + Math.random() * 6,
+      size: 1.5 + Math.random() * 3,
+    }));
+
+    const embers = Array.from({ length: 15 }, (_, i) => ({
+      type: "ember" as const,
+      x: Math.random() * 100,
+      y: 30 + Math.random() * 60,
+      delay: Math.random() * 10,
+      duration: 4 + Math.random() * 4,
+    }));
+
+    const orbs = Array.from({ length: 6 }, (_, i) => ({
+      type: "orb" as const,
+      x: 10 + Math.random() * 80,
+      y: 10 + Math.random() * 80,
+      delay: Math.random() * 4,
+      size: 60 + Math.random() * 80,
+    }));
+
+    return { dustMotes, embers, orbs };
+  }, []);
+
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      {/* Soft ambient orbs */}
+      {particles.orbs.map((p, i) => (
+        <SoftOrb key={`orb-${i}`} x={p.x} y={p.y} delay={p.delay} size={p.size} />
+      ))}
+      {/* Floating dust motes */}
+      {particles.dustMotes.map((p, i) => (
+        <DustMote
+          key={`dust-${i}`}
+          x={p.x}
+          y={p.y}
+          delay={p.delay}
+          duration={p.duration}
+          size={p.size}
+        />
+      ))}
+      {/* Tiny embers */}
+      {particles.embers.map((p, i) => (
+        <Ember
+          key={`ember-${i}`}
+          x={p.x}
+          y={p.y}
+          delay={p.delay}
+          duration={p.duration}
+        />
+      ))}
+    </div>
+  );
+}
 
 /* Tiny twinkling star */
 function Sparkle({
@@ -392,6 +573,9 @@ export function DeskBackground({ children }: { children: React.ReactNode }) {
         <Sparkle x="30%" y="85%" delay={3} size={2} />
         <Sparkle x="72%" y="80%" delay={0.5} size={2.5} />
       </div>
+
+      {/* Floating particles layer */}
+      <ParticleField />
 
       {/* Mobile: simplified warm background */}
       <div className="pointer-events-none absolute inset-0 lg:hidden">
