@@ -1,28 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Patrick_Hand, Geist_Mono } from "next/font/google";
+import { Inter, Playfair_Display, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const _caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
-const _patrickHand = Patrick_Hand({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-patrick-hand",
-});
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const _inter = Inter({ subsets: ["latin"] });
+const _playfair = Playfair_Display({ subsets: ["latin"] });
+const _jetbrainsMono = JetBrains_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Ishit Agarwal | Portfolio",
+  title: "Ishit Agarwal | A Story in Code",
   description:
-    "Undergraduate CS student specializing in AI/ML, blockchain, and cybersecurity. Building scalable, secure systems and creative tools.",
+    "A storytelling portfolio by Ishit Agarwal. Undergraduate CS student specializing in AI/ML, blockchain, and cybersecurity.",
   keywords: [
     "Ishit Agarwal",
     "AI/ML Developer",
     "Blockchain Developer",
     "Cybersecurity",
     "Full Stack Developer",
-    "Computer Science Student",
-    "JK Lakshmipat University",
     "Portfolio",
     "Software Engineer",
   ],
@@ -32,16 +26,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://ishitagarwal.dev",
-    title: "Ishit Agarwal | Portfolio",
+    title: "Ishit Agarwal | A Story in Code",
     description:
-      "Undergraduate CS student specializing in AI/ML, blockchain, and cybersecurity. Building scalable, secure systems and creative tools.",
-    siteName: "Ishit Agarwal Portfolio",
+      "A storytelling portfolio. AI/ML, blockchain, and cybersecurity.",
+    siteName: "Ishit Agarwal",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ishit Agarwal | Portfolio",
+    title: "Ishit Agarwal | A Story in Code",
     description:
-      "Undergraduate CS student specializing in AI/ML, blockchain, and cybersecurity.",
+      "A storytelling portfolio. AI/ML, blockchain, and cybersecurity.",
     creator: "@ishitagarwal",
   },
   generator: "v0.app",
@@ -56,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#241810",
+  themeColor: "#191927",
   width: "device-width",
   initialScale: 1,
 };
