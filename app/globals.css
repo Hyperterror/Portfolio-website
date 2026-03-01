@@ -4,40 +4,62 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.10 0.01 250);
-  --foreground: oklch(0.92 0.01 250);
-  --card: oklch(0.14 0.01 250);
-  --card-foreground: oklch(0.88 0.01 250);
-  --popover: oklch(0.12 0.01 250);
-  --popover-foreground: oklch(0.92 0.01 250);
-  --primary: oklch(0.72 0.14 180);
-  --primary-foreground: oklch(0.10 0.01 250);
-  --secondary: oklch(0.18 0.01 250);
-  --secondary-foreground: oklch(0.82 0.01 250);
-  --muted: oklch(0.22 0.01 250);
-  --muted-foreground: oklch(0.58 0.02 250);
-  --accent: oklch(0.72 0.14 180);
-  --accent-foreground: oklch(0.10 0.01 250);
+  /* Warm sketchbook palette */
+  --desk: #1a120c;
+  --desk-light: #2e1e12;
+  --paper: #f5eed8;
+  --paper-dark: #eadfc5;
+  --ink: #3a2a1a;
+  --ink-light: #6a5a4a;
+  --accent: #c8843c;
+  --accent-muted: #a07040;
+  --highlight-yellow: #f5d060;
+  --highlight-blue: #5a8ab8;
+
+  /* Tab colors */
+  --tab-red: #c85a5a;
+  --tab-blue: #5a8ab8;
+  --tab-green: #5aaa6a;
+  --tab-yellow: #d4a830;
+  --tab-purple: #8a6aaa;
+  --tab-orange: #d08040;
+  --tab-pink: #c06a8a;
+
+  /* Design tokens mapped to sketchbook */
+  --background: #1a120c;
+  --foreground: #f5eed8;
+  --card: #f5eed8;
+  --card-foreground: #3a2a1a;
+  --popover: #f5eed8;
+  --popover-foreground: #3a2a1a;
+  --primary: #c8843c;
+  --primary-foreground: #fff;
+  --secondary: #efe5cc;
+  --secondary-foreground: #4a3a2a;
+  --muted: #e8dcc0;
+  --muted-foreground: #7a6a5a;
+  --accent: #c8843c;
+  --accent-foreground: #fff;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.24 0.01 250);
-  --input: oklch(0.20 0.01 250);
-  --ring: oklch(0.72 0.14 180);
-  --chart-1: oklch(0.72 0.14 180);
-  --chart-2: oklch(0.65 0.18 150);
-  --chart-3: oklch(0.60 0.20 30);
-  --chart-4: oklch(0.70 0.15 80);
-  --chart-5: oklch(0.55 0.12 300);
+  --border: rgba(160, 130, 80, 0.25);
+  --input: #e8dcc0;
+  --ring: #c8843c;
+  --chart-1: #c8843c;
+  --chart-2: #5a8ab8;
+  --chart-3: #5aaa6a;
+  --chart-4: #d4a830;
+  --chart-5: #c85a5a;
   --radius: 0.5rem;
 
-  --sidebar: oklch(0.12 0.01 250);
-  --sidebar-foreground: oklch(0.92 0.01 250);
-  --sidebar-primary: oklch(0.72 0.14 180);
-  --sidebar-primary-foreground: oklch(0.10 0.01 250);
-  --sidebar-accent: oklch(0.18 0.01 250);
-  --sidebar-accent-foreground: oklch(0.92 0.01 250);
-  --sidebar-border: oklch(0.24 0.01 250);
-  --sidebar-ring: oklch(0.72 0.14 180);
+  --sidebar: #1a120c;
+  --sidebar-foreground: #f5eed8;
+  --sidebar-primary: #c8843c;
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: #2e1e12;
+  --sidebar-accent-foreground: #f5eed8;
+  --sidebar-border: rgba(160, 130, 80, 0.2);
+  --sidebar-ring: #c8843c;
 }
 
 @theme inline {
@@ -96,49 +118,29 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Scrollbar styling */
+/* Scrollbar styling for the sketchbook */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.30 0.01 250);
-  border-radius: 2px;
+  background: rgba(160, 130, 80, 0.3);
+  border-radius: 3px;
 }
 
-/* Chapter reveal animations */
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Hand-drawn border utility */
+.hand-drawn-border {
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes line-grow {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
-}
-
-.animate-fade-up {
-  animation: fade-up 0.8s ease-out forwards;
-}
-
-.animate-fade-in {
-  animation: fade-in 1s ease-out forwards;
-}
-
-.animate-line-grow {
-  animation: line-grow 1.2s ease-out forwards;
-  transform-origin: top;
+/* Paper lined background */
+.paper-lines {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    rgba(140, 120, 90, 0.08) 27px,
+    rgba(140, 120, 90, 0.08) 28px
+  );
 }

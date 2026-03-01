@@ -8,9 +8,9 @@ const _playfair = Playfair_Display({ subsets: ["latin"] });
 const _jetbrainsMono = JetBrains_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Ishit Agarwal | A Story in Code",
+  title: "Ishit's Sketchbook | A Story in Code",
   description:
-    "A storytelling portfolio by Ishit Agarwal. Undergraduate CS student specializing in AI/ML, blockchain, and cybersecurity.",
+    "A storytelling portfolio by Ishit Agarwal. Undergraduate CS student specializing in AI/ML, blockchain, and cybersecurity. Explore my sketchbook.",
   keywords: [
     "Ishit Agarwal",
     "AI/ML Developer",
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     "Full Stack Developer",
     "Portfolio",
     "Software Engineer",
+    "Sketchbook",
   ],
   authors: [{ name: "Ishit Agarwal" }],
   creator: "Ishit Agarwal",
@@ -26,14 +27,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://ishitagarwal.dev",
-    title: "Ishit Agarwal | A Story in Code",
+    title: "Ishit's Sketchbook | A Story in Code",
     description:
       "A storytelling portfolio. AI/ML, blockchain, and cybersecurity.",
     siteName: "Ishit Agarwal",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ishit Agarwal | A Story in Code",
+    title: "Ishit's Sketchbook | A Story in Code",
     description:
       "A storytelling portfolio. AI/ML, blockchain, and cybersecurity.",
     creator: "@ishitagarwal",
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#191927",
+  themeColor: "#1a120c",
   width: "device-width",
   initialScale: 1,
 };
