@@ -18,12 +18,14 @@ export type TabId = (typeof TABS)[number]["id"];
 interface SketchbookShellProps {
   activeTab: TabId;
   onTabChange: (tab: TabId) => void;
+  onClose: () => void;
   children: Record<TabId, ReactNode>;
 }
 
 export function SketchbookShell({
   activeTab,
   onTabChange,
+  onClose,
   children,
 }: SketchbookShellProps) {
   const [direction, setDirection] = useState(0);
@@ -98,6 +100,23 @@ export function SketchbookShell({
             minHeight: "80vh",
           }}
         >
+          {/* Close button */}
+          <button
+            onClick={onClose}
+            className="absolute right-3 top-3 z-30 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full font-serif text-sm transition-all hover:scale-110 active:scale-95 md:right-4 md:top-4"
+            style={{
+              background: "var(--ink)",
+              color: "var(--paper)",
+              border: "1.5px solid rgba(0,0,0,0.2)",
+              boxShadow: "0 2px 6px rgba(0,0,0,0.15)",
+            }}
+            aria-label="Close sketchbook"
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M2 2l10 10M12 2L2 12" />
+            </svg>
+          </button>
+
           {/* Spiral binding */}
           <div className="absolute top-0 left-4 hidden h-full flex-col justify-evenly sm:flex md:left-6">
             {Array.from({ length: 12 }).map((_, i) => (

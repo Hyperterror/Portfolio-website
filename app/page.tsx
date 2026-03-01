@@ -38,6 +38,7 @@ export default function Home() {
             <SketchbookShell
               activeTab={activeTab}
               onTabChange={setActiveTab}
+              onClose={() => setIsOpen(false)}
             >
               {{
                 profile: <ProfileSection />,
