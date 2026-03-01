@@ -20,6 +20,7 @@ interface Project {
   stack: string[];
   rotation: number;
   tapeColor: string;
+  githubUrl: string;
   caseStudy: {
     problem: string;
     approach: string;
@@ -29,7 +30,7 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: "Blockchain Donation Platform",
+    title: "TruthLedger",
     subtitle: "Transparent blockchain-based donation tracking platform (C-DAC)",
     points: [
       "Built full-stack platform with Solidity smart contracts for transparent donation flows and 99.9% transaction accuracy.",
@@ -49,6 +50,7 @@ const projects: Project[] = [
     ],
     rotation: -1.5,
     tapeColor: "var(--highlight-yellow)",
+    githubUrl: "https://github.com/Hyperterror/TruthLedger",
     caseStudy: {
       problem:
         "Donation platforms often lack transparency, making it hard for donors to verify where funds end up. Traditional systems are opaque and vulnerable to fraud.",
@@ -59,15 +61,17 @@ const projects: Project[] = [
     },
   },
   {
-    title: "AI-Powered Nmap Security Assistant",
+    title: "AI Nmap Helper",
     subtitle: "Agentic cybersecurity tool combining Nmap with AI",
     points: [
       "Natural-language interface that turns security questions into Nmap commands and parses results.",
       "Demonstrates agentic workflow: intent detection, tool selection, execution, and AI-powered vulnerability analysis.",
+      "Streamlines network reconnaissance for security professionals and students.",
     ],
     stack: ["Python", "Nmap", "Network Security", "LLM/AI", "CLI tools"],
     rotation: 2,
     tapeColor: "var(--highlight-blue)",
+    githubUrl: "https://github.com/Hyperterror/AI-Nmap-Helper",
     caseStudy: {
       problem:
         "Running Nmap scans requires memorizing complex flag combinations. Security professionals and students need a faster way to translate intent into actionable scan commands.",
@@ -78,11 +82,12 @@ const projects: Project[] = [
     },
   },
   {
-    title: "AI Enterprise Assistant (RAG)",
+    title: "Enterprise AI Assistant",
     subtitle: "Offline RAG-based enterprise assistant with Llama 3.1",
     points: [
       "Uses Llama 3.1 (70B) and Chroma DB to drastically reduce query time for enterprise documents.",
       "Role-based access control with semantic search and full data sovereignty via local models.",
+      "Fully offline solution ensuring data privacy and compliance.",
     ],
     stack: [
       "Python",
@@ -95,6 +100,7 @@ const projects: Project[] = [
     ],
     rotation: -0.5,
     tapeColor: "var(--highlight-green)",
+    githubUrl: "https://github.com/Hyperterror/EnterpriseAI-Assistant",
     caseStudy: {
       problem:
         "Enterprises dealing with sensitive documents cannot rely on cloud-based AI solutions due to data sovereignty and privacy requirements.",
@@ -104,10 +110,133 @@ const projects: Project[] = [
         "Achieved fast, accurate retrieval over large document corpora while keeping all data on-premise. Role-based access ensures users only see authorized content.",
     },
   },
+  {
+    title: "SignVista",
+    subtitle: "Computer vision system for sign language recognition",
+    points: [
+      "Real-time sign language detection and translation using machine learning.",
+      "Computer vision pipeline for gesture recognition and interpretation.",
+      "Accessibility-focused tool bridging communication gaps.",
+    ],
+    stack: [
+      "Python",
+      "OpenCV",
+      "TensorFlow",
+      "Computer Vision",
+      "Machine Learning",
+    ],
+    rotation: 1.5,
+    tapeColor: "var(--highlight-pink)",
+    githubUrl: "https://github.com/Hyperterror/SignVista",
+    caseStudy: {
+      problem:
+        "Communication barriers exist between sign language users and non-signers, limiting accessibility and inclusion in everyday interactions.",
+      approach:
+        "Developed a computer vision system using OpenCV and TensorFlow to detect and recognize sign language gestures in real-time, translating them into text or speech.",
+      outcome:
+        "Created an accessible tool that enables real-time sign language interpretation, improving communication accessibility for the deaf and hard-of-hearing community.",
+    },
+  },
+  {
+    title: "Legal Redline Sandbox",
+    subtitle: "AI-powered legal document analysis and redlining tool",
+    points: [
+      "Automated legal document review and clause analysis using AI.",
+      "Intelligent redlining suggestions for contract modifications.",
+      "Streamlines legal workflow and reduces manual review time.",
+    ],
+    stack: [
+      "Python",
+      "NLP",
+      "FastAPI",
+      "AI/ML",
+      "Document Processing",
+    ],
+    rotation: -1,
+    tapeColor: "var(--tab-purple)",
+    githubUrl: "https://github.com/Hyperterror/Legal_Redline_Sandbox",
+    caseStudy: {
+      problem:
+        "Legal document review is time-consuming and requires extensive manual effort to identify issues, suggest changes, and track modifications.",
+      approach:
+        "Built an AI-powered system that analyzes legal documents, identifies key clauses, suggests modifications, and provides intelligent redlining capabilities using NLP and machine learning.",
+      outcome:
+        "Significantly reduced document review time while maintaining accuracy, enabling legal professionals to focus on strategic decision-making rather than manual document analysis.",
+    },
+  },
+  {
+    title: "TRIPseva (TripSync)",
+    subtitle: "AI-powered group travel planning and companion matching",
+    points: [
+      "Smart matching algorithm with AI-powered compatibility scoring for travel companions.",
+      "Personalized restaurant recommendations integrated into itineraries using Google Places API.",
+      "Real-time compatibility filtering and member ratings system.",
+    ],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "MongoDB",
+      "Clerk Auth",
+      "Google Places API",
+      "Tailwind CSS",
+    ],
+    rotation: 0.5,
+    tapeColor: "var(--tab-orange)",
+    githubUrl: "https://github.com/Hyperterror/TRIPseva",
+    caseStudy: {
+      problem:
+        "Finding compatible travel companions is challenging, and planning group trips with diverse preferences for food, accommodation, and activities is time-consuming.",
+      approach:
+        "Built a Next.js application with AI-powered compatibility matching based on lifestyle, food preferences, and accommodation choices. Integrated Google Places API for personalized dining recommendations and created a comprehensive trip planning system with user ratings.",
+      outcome:
+        "85% MVP complete with enhanced compatibility matching, real-time filtering, and a responsive design system. Users can discover compatible travel groups, manage preferences, and plan trips with AI-generated itineraries.",
+    },
+  },
+  {
+    title: "Event Contact System",
+    subtitle: "Comprehensive event management with role-based access control",
+    points: [
+      "Role-based access control with Admin, Core, and Participant permissions.",
+      "Real-time messaging with event chat and private subevent chats.",
+      "Complete event lifecycle management with announcements, schedules, and subevents.",
+    ],
+    stack: [
+      "Python",
+      "Streamlit",
+      "MySQL",
+      "Real-time Chat",
+      "File Uploads",
+    ],
+    rotation: -2,
+    tapeColor: "var(--tab-red)",
+    githubUrl: "https://github.com/Hyperterror/Event",
+    caseStudy: {
+      problem:
+        "Event organizers need a centralized system to manage participants, communicate updates, coordinate schedules, and handle subevents with different access levels.",
+      approach:
+        "Developed a Streamlit-based event management system with three-tier role-based access control. Implemented real-time messaging, announcement posting, schedule management, and subevent registration with capacity tracking.",
+      outcome:
+        "Created a comprehensive platform with modern gradient UI, color-coded status indicators, and role badges. Features include event chat, subevent-specific chats, file attachments, and complete event lifecycle management from creation to completion.",
+    },
+  },
 ];
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [filter, setFilter] = useState<string>("all");
+
+  const categories = ["all", "AI/ML", "Blockchain", "Security", "Full-Stack"];
+  
+  const filteredProjects = filter === "all" 
+    ? projects 
+    : projects.filter(p => {
+        if (filter === "AI/ML") return p.stack.some(s => ["Python", "AI/ML", "LLM/AI", "TensorFlow", "Llama 3.1"].includes(s));
+        if (filter === "Blockchain") return p.stack.includes("Solidity") || p.stack.includes("Ethereum");
+        if (filter === "Security") return p.stack.includes("Nmap") || p.stack.includes("Network Security");
+        if (filter === "Full-Stack") return p.stack.includes("Next.js") || p.stack.includes("FastAPI");
+        return true;
+      });
 
   return (
     <div className="flex flex-col gap-6">
@@ -135,9 +264,30 @@ export function ProjectsSection() {
         Case study cards taped into the sketchbook. Click to read more.
       </p>
 
+      {/* Filter buttons */}
+      <div className="flex flex-wrap gap-2">
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            onClick={() => setFilter(cat)}
+            className={`rounded-full px-3 py-1 font-serif text-xs transition-all sm:text-sm ${
+              filter === cat
+                ? "shadow-md scale-105"
+                : "opacity-60 hover:opacity-100"
+            }`}
+            style={{
+              background: filter === cat ? "var(--primary)" : "var(--secondary)",
+              color: filter === cat ? "var(--primary-foreground)" : "var(--secondary-foreground)",
+            }}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
       {/* Projects grid */}
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
-        {projects.map((project, i) => (
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {filteredProjects.map((project, i) => (
           <motion.div
             key={project.title}
             initial={{ y: 20, opacity: 0 }}
@@ -208,7 +358,7 @@ export function ProjectsSection() {
                     asChild
                   >
                     <a
-                      href="https://github.com/Hyperterror"
+                      href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

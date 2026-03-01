@@ -15,6 +15,35 @@ export const metadata: Metadata = {
   title: "Ishit Agarwal | Portfolio",
   description:
     "Undergraduate CS student specializing in AI/ML, blockchain, and cybersecurity. Building scalable, secure systems and creative tools.",
+  keywords: [
+    "Ishit Agarwal",
+    "AI/ML Developer",
+    "Blockchain Developer",
+    "Cybersecurity",
+    "Full Stack Developer",
+    "Computer Science Student",
+    "JK Lakshmipat University",
+    "Portfolio",
+    "Software Engineer",
+  ],
+  authors: [{ name: "Ishit Agarwal" }],
+  creator: "Ishit Agarwal",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://ishitagarwal.dev",
+    title: "Ishit Agarwal | Portfolio",
+    description:
+      "Undergraduate CS student specializing in AI/ML, blockchain, and cybersecurity. Building scalable, secure systems and creative tools.",
+    siteName: "Ishit Agarwal Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ishit Agarwal | Portfolio",
+    description:
+      "Undergraduate CS student specializing in AI/ML, blockchain, and cybersecurity.",
+    creator: "@ishitagarwal",
+  },
   generator: "v0.app",
   icons: {
     icon: [
@@ -38,8 +67,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="font-sans antialiased overflow-x-hidden">
+    <html lang="en" suppressHydrationWarning>
+      <body className="font-sans antialiased overflow-x-hidden" suppressHydrationWarning>
         {children}
         <Analytics />
       </body>

@@ -222,7 +222,7 @@ export function ContactSection() {
             className="hand-drawn-border font-serif"
           >
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/ishit-agarwal-062417320/"
               target="_blank"
               rel="noopener noreferrer"
             >

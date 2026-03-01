@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useMemo } from "react";
+import { useMemo, useState, useEffect } from "react";
 
 /* Floating dust mote -- drifts slowly upward and fades */
 function DustMote({
@@ -123,34 +123,52 @@ function SoftOrb({
 
 /* Particle field generator -- creates random dust motes, embers, and orbs */
 function ParticleField() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const particles = useMemo(() => {
+    // Use a seeded random for consistent SSR/client rendering
+    const seed = 12345;
+    let currentSeed = seed;
+    const seededRandom = () => {
+      currentSeed = (currentSeed * 9301 + 49297) % 233280;
+      return currentSeed / 233280;
+    };
+
     const dustMotes = Array.from({ length: 25 }, (_, i) => ({
       type: "dust" as const,
-      x: Math.random() * 100,
-      y: 20 + Math.random() * 70,
-      delay: Math.random() * 8,
-      duration: 6 + Math.random() * 6,
-      size: 1.5 + Math.random() * 3,
+      x: seededRandom() * 100,
+      y: 20 + seededRandom() * 70,
+      delay: seededRandom() * 8,
+      duration: 6 + seededRandom() * 6,
+      size: 1.5 + seededRandom() * 3,
     }));
 
     const embers = Array.from({ length: 15 }, (_, i) => ({
       type: "ember" as const,
-      x: Math.random() * 100,
-      y: 30 + Math.random() * 60,
-      delay: Math.random() * 10,
-      duration: 4 + Math.random() * 4,
+      x: seededRandom() * 100,
+      y: 30 + seededRandom() * 60,
+      delay: seededRandom() * 10,
+      duration: 4 + seededRandom() * 4,
     }));
 
     const orbs = Array.from({ length: 6 }, (_, i) => ({
       type: "orb" as const,
-      x: 10 + Math.random() * 80,
-      y: 10 + Math.random() * 80,
-      delay: Math.random() * 4,
-      size: 60 + Math.random() * 80,
+      x: 10 + seededRandom() * 80,
+      y: 10 + seededRandom() * 80,
+      delay: seededRandom() * 4,
+      size: 60 + seededRandom() * 80,
     }));
 
     return { dustMotes, embers, orbs };
   }, []);
+
+  if (!mounted) {
+    return null;
+  }
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">

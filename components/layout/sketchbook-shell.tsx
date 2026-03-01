@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const TABS = [
@@ -36,6 +36,33 @@ export function SketchbookShell({
     setDirection(newIndex > currentIndex ? 1 : -1);
     onTabChange(tab);
   };
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyPress = (e: KeyboardEvent) => {
+      const currentIndex = TABS.findIndex((t) => t.id === activeTab);
+      
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        const nextIndex = (currentIndex + 1) % TABS.length;
+        handleTabChange(TABS[nextIndex].id);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const prevIndex = (currentIndex - 1 + TABS.length) % TABS.length;
+        handleTabChange(TABS[prevIndex].id);
+      } else if (e.key === "Escape") {
+        onClose();
+      } else if (e.key >= "1" && e.key <= "7") {
+        const index = parseInt(e.key) - 1;
+        if (index < TABS.length) {
+          handleTabChange(TABS[index].id);
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyPress);
+    return () => window.removeEventListener("keydown", handleKeyPress);
+  }, [activeTab, onClose]);
 
   return (
     <motion.div
@@ -255,6 +282,7 @@ export function SketchbookShell({
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
             aria-label="Close sketchbook"
+            title="Close (Esc)"
           >
             <svg
               width="18"
@@ -272,6 +300,25 @@ export function SketchbookShell({
             </svg>
             Close Book
           </motion.button>
+
+          {/* Keyboard shortcuts hint */}
+          <motion.div
+            className="absolute bottom-5 left-5 z-30 hidden rounded-lg px-3 py-2 font-serif text-xs md:block"
+            style={{
+              background: "rgba(90, 64, 48, 0.9)",
+              color: "#e0c8a0",
+              border: "1px solid rgba(200,170,120,0.2)",
+            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 2 }}
+          >
+            <div className="flex flex-col gap-1">
+              <span>⌨️ Shortcuts:</span>
+              <span className="opacity-80">← → or 1-7 to navigate</span>
+              <span className="opacity-80">Esc to close</span>
+            </div>
+          </motion.div>
         </div>
       </div>
     </motion.div>
