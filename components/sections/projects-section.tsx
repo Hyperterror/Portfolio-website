@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -225,6 +225,33 @@ const projects: Project[] = [
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [filter, setFilter] = useState<string>("all");
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Animate SVG strokes on mount
+  useEffect(() => {
+    if (!containerRef.current || typeof window === 'undefined') return;
+    
+    const anime = (window as any).anime;
+    if (!anime) return;
+
+    const svgs = containerRef.current.querySelectorAll('svg[data-animate="stroke"]');
+    svgs.forEach((svg, index) => {
+      const paths = svg.querySelectorAll('path');
+      paths.forEach((path: any) => {
+        const length = path.getTotalLength?.() || 0;
+        path.style.strokeDasharray = length;
+        path.style.strokeDashoffset = length;
+
+        anime({
+          targets: path,
+          strokeDashoffset: [length, 0],
+          duration: 800,
+          easing: 'easeOutQuad',
+          delay: index * 120,
+        });
+      });
+    });
+  }, [filter]);
 
   const categories = ["all", "AI/ML", "Blockchain", "Security", "Full-Stack"];
   
@@ -239,7 +266,7 @@ export function ProjectsSection() {
       });
 
   return (
-    <div className="flex flex-col gap-6">
+    <div ref={containerRef} className="flex flex-col gap-6">
       <div className="flex items-center gap-3">
         <h2
           className="font-sans text-3xl font-bold sm:text-4xl"
@@ -316,7 +343,26 @@ export function ProjectsSection() {
               }}
               whileTap={{ scale: 0.98 }}
             >
-            <Card className="relative overflow-visible border-none bg-card shadow-md">
+            <Card className="relative overflow-visible bordered-card border-none">
+              {/* SVG sketch-drawing decoration */}
+              <svg 
+                width="100%" 
+                height="3" 
+                viewBox="0 0 200 3" 
+                preserveAspectRatio="none" 
+                className="absolute left-0 right-0 top-px"
+                data-animate="stroke"
+                style={{ opacity: 0.25, height: '3px' }}
+              >
+                <path
+                  d="M0 1.5 Q50 0.5, 100 1.5 T200 1.5"
+                  stroke="var(--primary)"
+                  strokeWidth="1"
+                  fill="none"
+                  strokeLinecap="round"
+                />
+              </svg>
+
               {/* Tape decoration */}
               <motion.div
                 className="absolute -top-3 left-1/2 h-5 w-16 -translate-x-1/2 rounded-sm"

@@ -49,6 +49,7 @@
   --tab-purple: oklch(0.52 0.10 295);
   --tab-orange: oklch(0.68 0.12 55);
   --tab-pink: oklch(0.65 0.10 345);
+  --border-subtle: oklch(0.92 0.02 60);
 
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -119,6 +120,7 @@
   --color-tab-purple: var(--tab-purple);
   --color-tab-orange: var(--tab-orange);
   --color-tab-pink: var(--tab-pink);
+  --color-border-subtle: var(--border-subtle);
 }
 
 @layer base {
@@ -199,4 +201,29 @@
 
 .animate-float {
   animation: float 4s ease-in-out infinite;
+}
+
+/* Bordered card utility */
+.bordered-card {
+  border: 1px solid var(--border-subtle);
+  background: var(--card);
+  transition: all 0.3s ease-out;
+}
+
+.bordered-card:hover {
+  border-color: var(--primary);
+  transform: translate(-2px, -3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Scroll reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
