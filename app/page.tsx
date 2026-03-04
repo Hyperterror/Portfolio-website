@@ -23,12 +23,12 @@ export default function Home() {
         {!isOpen ? (
           <motion.div
             key="cover"
+            style={{ transformOrigin: "left center" }}
             exit={{ 
               opacity: 0, 
               scale: 0.85, 
               rotateY: -15,
-              rotateZ: -3,
-              transformOrigin: "left center"
+              rotateZ: -3
             }}
             transition={{ 
               duration: 1, 
@@ -40,11 +40,11 @@ export default function Home() {
         ) : (
           <motion.div
             key="shell"
+            style={{ transformOrigin: "left center" }}
             initial={{ 
               opacity: 0, 
               scale: 0.85,
-              rotateY: 15,
-              transformOrigin: "left center"
+              rotateY: 15
             }}
             animate={{ 
               opacity: 1, 
