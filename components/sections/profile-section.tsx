@@ -187,7 +187,6 @@ export function ProfileSection() {
             variants={staggerContainer}
             initial="initial"
             animate="animate"
-            {...fadeUp}
             transition={{ delay: 0.5 }}
           >
             {identityChips.map((chip, i) => (
