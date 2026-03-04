@@ -19,8 +19,8 @@ const buttonVariants = cva(
         ghost:
           'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
         link: 'text-primary underline-offset-4 hover:underline',
-        github: 'bg-github text-white hover:bg-github/90 transition-colors',
-        linkedin: 'bg-linkedin text-white hover:bg-linkedin/90 transition-colors',
+        github: 'bg-[#1F2937] text-white hover:bg-[#111827] transition-colors border border-[#374151]',
+        linkedin: 'bg-[#0A66C2] text-white hover:bg-[#005399] transition-colors border border-[#0A66C2]',
       },
       size: {
         default: 'h-9 px-4 py-2 has-[>svg]:px-3',
