@@ -50,6 +50,8 @@
   --tab-orange: oklch(0.68 0.12 55);
   --tab-pink: oklch(0.65 0.10 345);
   --border-subtle: oklch(0.92 0.02 60);
+  --github: #1F2937;
+  --linkedin: #0A66C2;
 
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -121,6 +123,8 @@
   --color-tab-orange: var(--tab-orange);
   --color-tab-pink: var(--tab-pink);
   --color-border-subtle: var(--border-subtle);
+  --color-github: var(--github);
+  --color-linkedin: var(--linkedin);
 }
 
 @layer base {

@@ -202,9 +202,9 @@ export function ContactSection() {
         <div className="flex items-center gap-3">
           <Button
             asChild
-            variant="outline"
+            variant="github"
             size="sm"
-            className="hand-drawn-border font-serif"
+            className="font-serif"
           >
             <a
               href="https://github.com/Hyperterror"
@@ -217,9 +217,9 @@ export function ContactSection() {
           </Button>
           <Button
             asChild
-            variant="outline"
+            variant="linkedin"
             size="sm"
-            className="hand-drawn-border font-serif"
+            className="font-serif"
           >
             <a
               href="https://www.linkedin.com/in/ishit-agarwal-062417320/"
